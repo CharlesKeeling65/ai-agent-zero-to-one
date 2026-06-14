@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Tutorial {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  content     String
+  excerpt     String   @default("")
+  stage       String   @default("stage-1")
+  difficulty  String   @default("beginner")
+  published   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  tags        Tag[]    @relation("TutorialTags")
+}
+
+model Resource {
+  id          String   @id @default(cuid())
+  title       String
+  url         String
+  type        String   // tutorial, video, paper, github, course
+  difficulty  String   @default("beginner")
+  stage       String   @default("stage-1")
+  description String   @default("")
+  published   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  tags        Tag[]    @relation("ResourceTags")
+}
+
+model Tag {
+  id         String     @id @default(cuid())
+  name       String     @unique
+  tutorials  Tutorial[] @relation("TutorialTags")
+  resources  Resource[] @relation("ResourceTags")
+}
+
+model Feedback {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String?
+  message   String
+  page      String?
+  createdAt DateTime @default(now())
+  resolved  Boolean  @default(false)
+}
