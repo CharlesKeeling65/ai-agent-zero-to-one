@@ -1,90 +1,155 @@
-# QA Specification
+# QA and Runtime Specification
 
-## Acceptance Criteria
+## Build Verification
 
-### Build and Run
-- [ ] `npm install` completes without errors
-- [ ] `npm run build` completes without errors
-- [ ] `npm run dev` starts successfully
-- [ ] Home page loads at localhost:3000
-
-### Content
-- [ ] README.md is complete and informative
-- [ ] Learning roadmap covers Stage 0-8
-- [ ] At least 10 core concept pages exist
-- [ ] At least 5 practice modules exist
-- [ ] Framework comparison table exists
-- [ ] Resource directory exists
-- [ ] Research source map exists
-
-### Code Quality
-- [ ] `npm run lint` passes
-- [ ] No TypeScript errors
-- [ ] No console errors in browser
-
-### Git
-- [ ] At least 8 clear commits
-- [ ] Conventional commit messages
-- [ ] No node_modules committed
-- [ ] No .env files committed
-- [ ] No build artifacts committed
-- [ ] Final git status is clean
-
-### Admin
-- [ ] Admin dashboard accessible
-- [ ] Tutorial CRUD works
-- [ ] Resource CRUD works
-- [ ] Feedback submission works
-
-### Documentation
-- [ ] .env.example provided
-- [ ] Background runtime instructions (nohup)
-- [ ] Background runtime instructions (tmux)
-- [ ] Stop service instructions
-- [ ] Directory structure documented
-- [ ] Tech stack documented
-
-## Test Commands
+All of the following must pass:
 
 ```bash
-# Install
+# 1. Install dependencies
 npm install
 
-# Lint
+# 2. Lint check
 npm run lint
 
-# Build
+# 3. Production build
 npm run build
 
-# Dev server
+# 4. Dev server startup
 npm run dev
+# Must start without errors, accessible at localhost:3000
+```
 
-# Check git
-git status
-git log --oneline -n 15
+## Runtime Verification
 
-# Background run test
+### Background Runtime — Option A: nohup
+
+```bash
 nohup npm run dev -- --host 0.0.0.0 > server.log 2>&1 &
+
+# Verify startup
 sleep 5
+cat server.log
+
+# Check process
+lsof -i :3000
+
+# Test response
 curl -s http://localhost:3000 | head -20
+
+# View logs
+tail -f server.log
+
+# Stop service
 kill $(lsof -t -i :3000)
 ```
 
+### Background Runtime — Option B: tmux
+
+```bash
+tmux new -s ai-agent
+npm run dev -- --host 0.0.0.0
+
+# Detach: Ctrl+B, D
+# Reattach: tmux attach -t ai-agent
+# Kill session: tmux kill-session -t ai-agent
+```
+
+### Production Build and Serve
+
+```bash
+npm run build
+npm run start
+```
+
+## Page Accessibility Checks
+
+Each page must load without errors:
+
+| Page | URL | Check |
+|------|-----|-------|
+| Home | `/` | Renders hero and navigation |
+| Roadmap | `/roadmap` | Shows 9 stages |
+| Concepts | `/concepts` | Shows concept cards |
+| Concept Detail | `/concepts/what-is-an-agent` | Shows content |
+| Frameworks | `/frameworks` | Shows comparison table |
+| Practice | `/practice` | Shows practice modules |
+| Practice Detail | `/practice/chatbot` | Shows code |
+| Resources | `/resources` | Shows resource list |
+| Applications | `/applications` | Shows application areas |
+| Research | `/research` | Shows research notes |
+| Admin | `/admin` | Shows dashboard |
+| Admin Tutorials | `/admin/tutorials` | Shows tutorial list |
+| Admin Resources | `/admin/resources` | Shows resource list |
+| Admin Tags | `/admin/tags` | Shows tag list |
+| Admin Feedback | `/admin/feedback` | Shows feedback list |
+
+## API Endpoint Checks
+
+Each API must respond correctly:
+
+```bash
+# Tutorials
+curl http://localhost:3000/api/tutorials
+curl -X POST http://localhost:3000/api/tutorials \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Test","slug":"test","content":"Hello"}'
+
+# Resources
+curl http://localhost:3000/api/resources
+curl -X POST http://localhost:3000/api/resources \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Test","url":"https://example.com","type":"tutorial"}'
+
+# Tags
+curl http://localhost:3000/api/tags
+
+# Feedback
+curl http://localhost:3000/api/feedback
+curl -X POST http://localhost:3000/api/feedback \
+  -H "Content-Type: application/json" \
+  -d '{"message":"Great site!"}'
+```
+
+## README Requirements
+
+The final README must include:
+
+1. **Project Overview** — What this project is
+2. **Target Audience** — Who it's for
+3. **Tech Stack** — Technologies used
+4. **Features** — What's included
+5. **Directory Structure** — File organization
+6. **Local Setup** — How to install
+7. **Environment Variables** — What to configure
+8. **Database Setup** — How to initialize
+9. **Development Server** — How to run locally
+10. **Background Runtime** — nohup and tmux instructions
+11. **Build and Deployment** — How to build for production
+12. **Content Structure** — What content is included
+13. **Practice Modules** — What exercises are available
+14. **Admin System** — How to access and use admin
+15. **Research Sources** — Where research data lives
+16. **Git Workflow** — Commit conventions used
+17. **Known Limitations** — Current limitations
+18. **Future Roadmap** — Potential improvements
+
 ## Final Report Format
+
+When all milestones are complete, output:
 
 ```
 🎉 PROJECT COMPLETED
 
-📁 Project Path: Git_project/ai-agent-zero-to-one
-🚀 How to Run: npm install && npm run dev
-🧱 Tech Stack: Next.js + TypeScript + Tailwind + MDX + Prisma + SQLite
-📚 Content: [list main content areas]
-🧪 Checks: [list passed checks]
-🖥️ Background: nohup / tmux commands
-🗂️ Admin: /admin routes
-🔎 Research: docs/research/ files
-🔐 Env: .env.example
-🌿 Git: commit count and status
-⚠️ Limitations: [known issues]
-➡️ Next: [recommended improvements]
+📁 Project Path: [path]
+🚀 How to Run: [commands]
+🧱 Tech Stack: [stack]
+📚 Main Content Delivered: [summary]
+🧪 Checks Performed: [list]
+🖥️ Background Runtime: [commands]
+🗂️ Admin System: [routes and features]
+🔎 Research Files: [file list]
+🔐 Environment Variables: [vars]
+🌿 Git Summary: [commits and status]
+⚠️ Known Limitations: [list]
+➡️ Recommended Next Improvements: [list]
 ```

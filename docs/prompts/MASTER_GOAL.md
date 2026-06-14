@@ -1,45 +1,44 @@
-# Master Goal Specification
+# Master Goal — AI Agent Zero to One
 
-This file is the **primary specification** for all subsequent `/goal` executions.
+## Final Objective
 
-Claude Code **must read and comply with this file** before executing any milestone work. It continues execution until the `ACCEPTANCE_CHECKLIST.md` criteria are fully satisfied.
+Build a complete, runnable, beginner-friendly tutorial website for learning AI Agent development from scratch. The site is **not** a link collection — it is a restructured learning platform with original tutorial content, runnable code examples, framework comparisons, and a lightweight admin system.
 
-## Required Reads (Before Every /goal Run)
+## Target Audience
 
-```
-docs/project/PROJECT_BRIEF.md        — project mission and scope
-docs/project/ARCHITECTURE.md         — tech stack and directory structure
-docs/project/MILESTONES.md           — milestone sequence and deliverables
-docs/prompts/IMPLEMENTATION_SPEC.md  — engineering requirements
-docs/prompts/CONTENT_SPEC.md         — content and curriculum requirements
-docs/prompts/QA_SPEC.md              — acceptance criteria and QA checks
-```
+Developers new to AI Agent development — engineers, students, and self-learners who want a structured path from zero to building real agents.
 
-## Execution Rules
+## Content Scope
 
-1. **Read all spec files first** — do not guess or assume requirements.
-2. **Continue from the current milestone** — check git log to determine progress.
-3. **Execute continuously** — do not pause between milestones unless genuinely blocked.
-4. **Commit at each milestone boundary** — use conventional commit messages.
-5. **Never stop early** — only halt if a blocker cannot be resolved without user input.
-6. **Verify before moving on** — run build/lint checks at milestone boundaries.
-7. **Keep git clean** — no uncommitted files at milestone boundaries.
+1. **AI Agent History**: Traditional agents → RL agents → LLM agents → modern frameworks → coding agents → multi-agent systems.
+2. **Learning Roadmap**: Stage 0 (Prerequisites) through Stage 8 (Real Applications), each with clear goals and prerequisites.
+3. **Core Concepts**: At least 15 concept pages — Agent, Chatbot, Tool Use, Function Calling, Planning, Memory, Reflection, RAG, Agentic RAG, Multi-Agent, MCP, Context Engineering, Evaluation, Human-in-the-loop, Guardrails.
+4. **Framework Ecosystem**: Side-by-side comparison of LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen, OpenAI Agents SDK, Claude Code, Browser-use, OpenHands.
+5. **Practice Modules**: At least 5 runnable Python examples — Chatbot, Tool Agent, ReAct Agent, RAG Agent, Multi-Agent Workflow.
+6. **Resource Library**: Curated tutorials, videos, papers, courses, GitHub projects with difficulty and stage ratings.
+7. **Application Areas**: Coding agents, research agents, browser agents, enterprise workflows, etc.
+8. **Research Notes**: Source maps, methodology, and verification status.
 
-## Blocker Protocol
+## Technical Requirements
 
-If a blocker is encountered:
+- **Stack**: Next.js + TypeScript + Tailwind CSS + Prisma + SQLite (fallback: VitePress/Docusaurus + JSON).
+- **Pages**: Home, Roadmap, Concepts, Frameworks, Practice, Resources, Applications, Research, Admin.
+- **Admin**: Tutorial/Resource/Tag/Feedback CRUD, simple dashboard.
+- **API**: REST endpoints for all CRUD operations.
+- **Database**: SQLite via Prisma (fallback: JSON file storage).
+- **Build**: `npm install` and `npm run build` must pass.
+- **Runtime**: Must support `nohup` and `tmux` background operation.
 
-1. Attempt 3 alternative approaches before reporting.
-2. If all alternatives fail, document the blocker clearly.
-3. Continue with non-blocked work while waiting for resolution.
-4. Never discard completed work because of an unrelated blocker.
+## Quality Requirements
 
-## Final Gate
+- Content is tutorial-style, not just links.
+- Each concept page includes: definition, why it matters, mental model, use cases, minimal example, misconceptions, further reading.
+- Code examples are runnable with clear setup instructions.
+- `.env.example` provided; no real API keys committed.
+- `node_modules` and build artifacts not committed.
+- Git history uses conventional commits.
+- Final `git status` is clean.
 
-The project is complete only when:
+## Acceptance Gate
 
-- All milestones (M0–M7) are delivered
-- `npm run build` passes
-- `git status` is clean
-- The acceptance checklist in `QA_SPEC.md` is satisfied
-- A final report is generated in the format specified in `QA_SPEC.md`
+The project is complete when `docs/prompts/ACCEPTANCE_CHECKLIST.md` criteria are all satisfied and `docs/prompts/QA_SPEC.md` checks all pass.

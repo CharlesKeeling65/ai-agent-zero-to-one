@@ -1,35 +1,46 @@
-# Final Goal — Continuation Prompt
-
-Use this as a `/goal` prompt to resume development from any point.
-
----
+# Final Goal — Execute Full Delivery
 
 ```
-Continue developing the AI Agent tutorial website in /home/wangyb/Git_project/ai-agent-zero-to-one.
+/goal You are building an AI Agent tutorial website at /home/wangyb/Git_project/ai-agent-zero-to-one.
 
-Read these files first:
-- docs/project/PROJECT_BRIEF.md
-- docs/project/ARCHITECTURE.md
-- docs/project/MILESTONES.md
+STEP 1 — READ ALL SPECS:
+Read these files before doing anything:
 - docs/prompts/MASTER_GOAL.md
+- docs/prompts/EXECUTION_PROTOCOL.md
 - docs/prompts/IMPLEMENTATION_SPEC.md
 - docs/prompts/CONTENT_SPEC.md
+- docs/prompts/RESEARCH_SPEC.md
+- docs/prompts/ADMIN_SPEC.md
 - docs/prompts/QA_SPEC.md
+- docs/prompts/ACCEPTANCE_CHECKLIST.md
 
-Then:
-1. Check `git log --oneline` to determine the current milestone.
-2. Continue from the next incomplete milestone.
-3. Execute continuously — do not stop between milestones.
-4. Commit after each milestone with conventional commits.
-5. Run `npm run build` after each milestone to verify.
-6. Only stop if a blocker cannot be resolved.
-7. When all milestones are complete, run final QA and generate the completion report.
-```
+STEP 2 — CHECK PROGRESS:
+Run `git log --oneline` to see what milestones are already done. Check which files exist. Determine the next incomplete milestone.
 
----
+STEP 3 — EXECUTE CONTINUOUSLY:
+From the current milestone, execute all remaining milestones without stopping:
+- M1: Scaffold Next.js project if not done (npm install, prisma, tailwind, base layout)
+- M2: Research — create docs/research/*.md with source maps, framework comparison, resources
+- M3: Content — build all pages: roadmap, concepts (15+ pages), frameworks, practice, resources, applications, research
+- M4: Code examples — create 5 Python examples in examples/
+- M5: Frontend — implement all pages with proper styling, navigation, responsive layout
+- M6: Admin — implement /admin with tutorial/resource/tag/feedback CRUD, API routes, Prisma schema
+- M7: QA — run npm install, npm run build, npm run lint, verify all pages, update README with full documentation
 
-## Quick Resume (Short Version)
+STEP 4 — COMMIT AT EACH MILESTONE:
+Use conventional commits: feat:, docs:, chore:, fix:, test:
 
-```
-Continue from current milestone. Read docs/prompts/MASTER_GOAL.md for full instructions.
+STEP 5 — FINAL VERIFICATION:
+- Run `npm run build` — must pass
+- Run `git status` — must be clean
+- Verify all items in ACCEPTANCE_CHECKLIST.md
+- Output the final report from QA_SPEC.md
+
+RULES:
+- Do not stop between milestones unless genuinely blocked
+- Do not ask for user confirmation at each step
+- Make reasonable decisions for naming, layout, colors
+- If a dependency fails, try alternatives or implement MVP
+- If web search is unavailable, use built-in knowledge and mark for verification
+- Keep git clean at each milestone boundary
 ```

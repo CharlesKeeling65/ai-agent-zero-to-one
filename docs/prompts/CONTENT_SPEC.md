@@ -1,174 +1,189 @@
 # Content Specification
 
-## Learning Roadmap Stages
+## Learning Roadmap — 9 Stages
 
 ### Stage 0: Prerequisites
-- Python basics
-- API fundamentals
-- JSON and data formats
+- Python basics (variables, functions, loops)
+- API fundamentals (HTTP, JSON, REST)
 - Command line basics
+- Optional: JavaScript basics
 
 ### Stage 1: LLM and Agent Basics
-- What is an LLM
+- What is an LLM (tokens, context window, temperature)
 - What is an AI Agent
 - Agent vs Chatbot
 - How LLMs generate text
-- Token, context window, temperature
+- The completion API
 
 ### Stage 2: Tool Use and Function Calling
 - What is Tool Use
 - Function Calling mechanism
-- Defining tools
+- Defining tools / functions
 - Tool selection logic
-- Error handling
+- Error handling in tool calls
 
 ### Stage 3: ReAct and Planning
-- ReAct pattern (Thought/Action/Observation)
+- ReAct pattern (Thought / Action / Observation)
 - Chain-of-Thought reasoning
-- Planning strategies
+- Planning strategies (task decomposition)
 - Multi-step problem solving
 
 ### Stage 4: Memory and Reflection
-- Short-term memory
-- Long-term memory
-- Conversation history
+- Short-term memory (conversation history)
+- Long-term memory (vector store, summaries)
 - Reflection patterns
-- Self-correction
+- Self-correction and retry
 
 ### Stage 5: RAG Agent
 - What is RAG
-- Document loading
+- Document loading and parsing
 - Chunking strategies
-- Embedding and vector search
-- Agentic RAG
+- Embedding models
+- Vector search
+- Agentic RAG (agent decides when to retrieve)
 
 ### Stage 6: Multi-Agent Workflow
-- Multi-Agent architectures
-- Researcher/Writer/Reviewer pattern
-- Task decomposition
-- Agent communication
-- Coordination strategies
+- Multi-Agent architectures (hierarchical, peer, swarm)
+- Role-based agents (researcher, writer, reviewer)
+- Task decomposition and delegation
+- Agent communication protocols
+- Coordination and orchestration
 
 ### Stage 7: Agent Engineering and Deployment
-- Evaluation metrics
-- Guardrails and safety
-- Human-in-the-loop
-- Production deployment
+- Evaluation metrics and benchmarks
+- Guardrails and safety measures
+- Human-in-the-loop patterns
+- Production deployment considerations
 - Monitoring and observability
 
 ### Stage 8: Real Applications and Evaluation
-- Coding Agents
-- Research Agents
-- Browser Agents
-- Enterprise workflows
-- Case studies
+- Coding agents (Claude Code, Cursor, Devin)
+- Research agents
+- Browser agents
+- Enterprise workflow agents
+- Case studies and lessons learned
 
-## Core Concept Pages (10+)
+## Core Concept Pages (Minimum 15)
 
-Each page must include:
-- Definition (What is it?)
-- Why It Matters
-- Mental Model (analogy or visualization)
-- Typical Use Cases
-- Minimal Example (code or pseudo-code)
-- Common Misunderstandings
-- Further Reading
+Each concept page MUST include:
+
+1. **Definition** — Clear, one-paragraph explanation
+2. **Why It Matters** — Why a developer should care
+3. **Mental Model** — Analogy or visualization to build intuition
+4. **Typical Use Cases** — 2-3 concrete scenarios
+5. **Minimal Example** — Code snippet or pseudo-code
+6. **Common Misunderstandings** — 2-3 pitfalls to avoid
+7. **Further Reading** — Links to official docs, papers, tutorials
 
 ### Required Concepts
-1. What is an AI Agent
-2. Agent vs Chatbot
-3. Tool Use
-4. Function Calling
-5. Planning
-6. Memory
-7. Reflection
-8. RAG
-9. Agentic RAG
-10. Multi-Agent Systems
-11. MCP (Model Context Protocol)
-12. Context Engineering
-13. Evaluation
-14. Human-in-the-loop
-15. Guardrails
 
-## Practice Modules (5)
+| # | Concept | Stage | Difficulty |
+|---|---------|-------|------------|
+| 1 | What is an AI Agent | 1 | Beginner |
+| 2 | Agent vs Chatbot | 1 | Beginner |
+| 3 | Tool Use | 2 | Beginner |
+| 4 | Function Calling | 2 | Beginner |
+| 5 | Planning | 3 | Intermediate |
+| 6 | Memory | 4 | Intermediate |
+| 7 | Reflection | 4 | Intermediate |
+| 8 | RAG | 5 | Intermediate |
+| 9 | Agentic RAG | 5 | Intermediate |
+| 10 | Multi-Agent Systems | 6 | Advanced |
+| 11 | MCP (Model Context Protocol) | 6 | Advanced |
+| 12 | Context Engineering | 7 | Advanced |
+| 13 | Evaluation | 7 | Advanced |
+| 14 | Human-in-the-loop | 7 | Intermediate |
+| 15 | Guardrails | 7 | Intermediate |
 
-### Practice 1: Minimal LLM Chatbot
-- OpenAI/Anthropic API setup
-- Message structure
-- Basic conversation loop
-- Environment variables
+## Practice Modules (Minimum 5)
 
-### Practice 2: Tool-using Agent
-- Define tool functions
-- Tool calling flow
-- Parse tool results
-- Error handling
+Each practice module MUST include:
 
-### Practice 3: ReAct Agent
-- Implement Thought/Action/Observation loop
-- Calculator or search tool
-- Multi-step reasoning
-- Trace logging
+- **Learning Goals** — What the student will learn
+- **Prerequisites** — Required knowledge and setup
+- **File Structure** — Files in the example directory
+- **Setup** — How to install and configure
+- **Full Code** — Complete, runnable code
+- **Run Command** — Exact command to execute
+- **Expected Output** — What the student should see
+- **Common Errors** — Troubleshooting guide
+- **Next Extensions** — How to extend the exercise
 
-### Practice 4: RAG Agent
-- Load documents
-- Chunk and embed
-- Vector search
-- Generate grounded answers
+### Required Practices
 
-### Practice 5: Multi-Agent Workflow
-- Define agent roles
-- Task decomposition
-- Inter-agent communication
-- Report generation
+| # | Module | Stage | Difficulty |
+|---|--------|-------|------------|
+| 1 | Minimal LLM Chatbot | 1 | Beginner |
+| 2 | Tool-using Agent | 2 | Beginner |
+| 3 | ReAct Agent | 3 | Intermediate |
+| 4 | RAG Agent | 5 | Intermediate |
+| 5 | Multi-Agent Workflow | 6 | Advanced |
 
-## Framework Comparison
+## AI Agent Development History Page
 
-Compare:
-- LangChain / LangGraph
-- LlamaIndex
-- CrewAI
-- Microsoft AutoGen
-- OpenAI Agents SDK
-- Anthropic Claude / Claude Code
-- Browser-use
-- OpenHands
+Cover the evolution:
 
-For each:
-- Positioning
-- Best For
-- Core Features
-- Strengths
-- Weaknesses
-- Learning Difficulty
-- Recommended Stage
-- Official Docs URL
-- GitHub URL
+1. Traditional AI Agents (rule-based, expert systems)
+2. Reinforcement Learning Agents (game-playing, robotics)
+3. LLM-based Agents (2022+)
+4. ReAct and Chain-of-Thought (2022)
+5. Tool Use / Function Calling (2023)
+6. AutoGPT / BabyAGI wave (2023)
+7. Framework era: LangChain, LlamaIndex (2023)
+8. Multi-Agent: AutoGen, CrewAI (2023-2024)
+9. Coding Agents: Claude Code, Cursor, Devin (2024-2025)
+10. Browser Agents, Research Agents (2024-2025)
+11. Agentic RAG, Long-running Agents (2025)
 
-## Resource Categories
+## Framework Comparison Table
 
-- Official Documentation
-- GitHub Repositories
-- Video Courses (YouTube, Bilibili, DeepLearning.AI)
-- Papers and Surveys
-- Technical Blogs
-- Open Source Projects
+Compare at least 8 frameworks across:
 
-## Application Areas
+| Column | Description |
+|--------|-------------|
+| Framework | Name |
+| Positioning | What it's for |
+| Best For | Ideal use case |
+| Core Features | Key capabilities |
+| Strengths | Advantages |
+| Weaknesses | Limitations |
+| Learning Difficulty | Beginner/Intermediate/Advanced |
+| Recommended Stage | When to learn it |
+| Official Docs | URL |
+| GitHub | URL |
 
-Each page covers:
-- What It Is
-- Why Agent Fits
-- Typical Architecture
-- Representative Tools/Products
-- Limitations
-- Future Direction
+## Resource Library Structure
 
-## Research Methodology
+Each resource entry:
 
-1. Prioritize official docs
-2. Cross-reference GitHub repos
-3. Include video resources
-4. Note verification needs when web access unavailable
-5. Rate difficulty and learning stage for each resource
+```
+Title: string
+URL: string
+Type: tutorial | video | paper | github | course | docs
+Difficulty: beginner | intermediate | advanced
+Stage: stage-0 through stage-8
+Description: one-line summary
+Beginner Friendly: yes/no
+```
+
+## Application Area Pages
+
+Each application page covers:
+
+1. **What It Is** — Definition and scope
+2. **Why Agent Fits** — Why AI agents are suited for this domain
+3. **Typical Architecture** — How these systems are built
+4. **Representative Tools/Products** — Real-world examples
+5. **Limitations** — Current challenges
+6. **Future Direction** — Where this is heading
+
+### Required Application Areas
+
+- Coding Agent
+- Research Agent
+- Data Analysis Agent
+- Browser Agent
+- Personal Assistant
+- Enterprise Workflow Agent
+- Customer Support Agent
+- Document Processing Agent
