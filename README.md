@@ -1,30 +1,96 @@
 # AI Agent Zero to One
 
-> A structured learning platform for AI Agent development — from zero to building real agents.
+> A structured, beginner-friendly learning platform for AI Agent development — from zero to building real agents.
 
-## Overview
+## Project Overview
 
-This project is a comprehensive tutorial website designed for developers who want to learn AI Agent development from scratch. It's not just a link collection — it's a restructured learning system with:
+AI Agent Zero to One is a comprehensive tutorial website for developers who want to learn AI Agent development from scratch. It is **not** a link collection — it is a restructured learning platform with original tutorial content, runnable code examples, framework comparisons, and a lightweight admin system.
 
-- **Learning Roadmap**: 9-stage progression from prerequisites to real applications
-- **Core Concepts**: 15+ concept pages with definitions, examples, and mental models
-- **Hands-on Practice**: 5 runnable code modules from chatbot to multi-agent workflow
-- **Framework Comparison**: Side-by-side comparison of major AI Agent frameworks
-- **Resource Library**: Curated tutorials, videos, papers, and GitHub projects
-- **Admin System**: Lightweight CMS for managing content and feedback
+## Target Audience
+
+- Developers new to AI Agent development
+- Engineers transitioning from traditional software to AI-powered applications
+- Students and self-learners exploring the AI Agent ecosystem
+- Anyone who wants a structured path from zero to building real agents
 
 ## Tech Stack
 
-- **Frontend**: Next.js 14+ (App Router), TypeScript, Tailwind CSS
-- **Content**: MDX for tutorial authoring
-- **Database**: Prisma + SQLite
-- **Validation**: Zod
+| Layer | Technology |
+|-------|-----------|
+| Framework | Next.js 14+ (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| Database | Prisma + SQLite |
+| Validation | Zod |
 
-## Quick Start
+## Features
+
+- **Learning Roadmap**: 9-stage progression from prerequisites to real applications
+- **Core Concepts**: 15 concept pages with definitions, examples, mental models, and further reading
+- **Framework Comparison**: Side-by-side comparison of 9 major AI Agent frameworks
+- **Practice Modules**: 5 runnable Python examples from chatbot to multi-agent workflow
+- **Resource Library**: 50+ curated tutorials, videos, papers, and GitHub projects
+- **Application Areas**: 8 domain-specific agent application guides
+- **Research Notes**: Source maps, methodology, and verification status
+- **Admin System**: Tutorial/Resource/Tag/Feedback CRUD with dashboard
+- **Feedback Collection**: User feedback submission and review
+
+## Directory Structure
+
+```
+ai-agent-zero-to-one/
+├── docs/                    # Project documentation
+│   ├── project/            # Architecture, milestones, brief
+│   ├── prompts/            # Execution specifications
+│   └── research/           # Source maps, comparisons, resources
+├── content/                # Tutorial content (planned for MDX)
+├── examples/               # Runnable Python code examples
+│   ├── chatbot/            # Practice 1: Minimal LLM Chatbot
+│   ├── tool-agent/         # Practice 2: Tool-using Agent
+│   ├── react-agent/        # Practice 3: ReAct Agent
+│   ├── rag-agent/          # Practice 4: RAG Agent
+│   └── multi-agent-workflow/ # Practice 5: Multi-Agent Workflow
+├── src/                    # Next.js source code
+│   ├── app/                # App Router pages and API routes
+│   │   ├── page.tsx        # Home page
+│   │   ├── roadmap/        # Learning roadmap
+│   │   ├── concepts/       # Concept pages (15 pages)
+│   │   ├── frameworks/     # Framework comparison
+│   │   ├── practice/       # Practice modules
+│   │   ├── resources/      # Resource directory
+│   │   ├── applications/   # Application areas
+│   │   ├── research/       # Research notes
+│   │   ├── admin/          # Admin dashboard
+│   │   └── api/            # REST API endpoints
+│   └── lib/                # Utilities (Prisma client)
+├── prisma/                 # Database schema
+├── public/                 # Static assets
+├── .env.example            # Environment template
+├── package.json
+├── tailwind.config.ts
+├── tsconfig.json
+└── next.config.mjs
+```
+
+## Local Setup
+
+### Prerequisites
+
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone <repository-url>
+cd ai-agent-zero-to-one
+
 # Install dependencies
 npm install
+
+# Copy environment template
+cp .env.example .env
 
 # Set up database
 npx prisma db push
@@ -35,110 +101,246 @@ npm run dev
 
 Visit [http://localhost:3000](http://localhost:3000)
 
-## Directory Structure
+## Environment Variables
 
-```
-ai-agent-zero-to-one/
-├── docs/                    # Project documentation
-│   ├── project/            # Architecture and planning
-│   ├── prompts/            # Development specifications
-│   └── research/           # Research notes and sources
-├── content/                # Tutorial content (MDX)
-│   ├── roadmap/            # Learning roadmap
-│   ├── concepts/           # Core concept tutorials
-│   ├── frameworks/         # Framework guides
-│   ├── practice/           # Practice module guides
-│   ├── resources/          # Resource listings
-│   └── applications/       # Application area guides
-├── examples/               # Runnable code examples
-│   ├── chatbot/            # Practice 1
-│   ├── tool-agent/         # Practice 2
-│   ├── react-agent/        # Practice 3
-│   ├── rag-agent/          # Practice 4
-│   └── multi-agent-workflow/ # Practice 5
-├── src/                    # Next.js source code
-│   ├── app/                # App Router pages
-│   ├── components/         # UI components
-│   └── lib/                # Utilities
-├── prisma/                 # Database schema
-├── scripts/                # Utility scripts
-├── .env.example            # Environment template
-├── package.json
-├── tailwind.config.ts
-└── next.config.mjs
+```env
+# .env.example
+DATABASE_URL="file:./dev.db"
+NEXT_PUBLIC_SITE_URL="http://localhost:3000"
 ```
 
-## Development
+No API keys are required for the website itself. Python examples in `examples/` may require an OpenAI API key — see each example's README.
 
-### Environment Variables
-
-Copy `.env.example` to `.env.local`:
+## Database Setup
 
 ```bash
-cp .env.example .env.local
+npx prisma db push        # Create/update SQLite database
+npx prisma studio         # Open database browser (optional)
 ```
 
-### Database
+The database is stored at `prisma/dev.db` and is excluded from git.
+
+## Development Server
 
 ```bash
-npx prisma db push        # Create/update database
-npx prisma studio         # Open database browser
+npm run dev              # Start development server on port 3000
 ```
 
-### Build
+## Background Runtime
+
+### Option A: nohup
 
 ```bash
-npm run build             # Production build
-npm run start             # Start production server
-```
-
-### Background Runtime
-
-```bash
-# Option A: nohup
+# Start in background
 nohup npm run dev -- --host 0.0.0.0 > server.log 2>&1 &
-tail -f server.log        # View logs
-lsof -i :3000             # Check process
-kill <PID>                # Stop service
 
-# Option B: tmux
+# Verify startup (wait 5 seconds)
+sleep 5
+cat server.log
+
+# Check if running
+lsof -i :3000
+
+# Test response
+curl -s http://localhost:3000 | head -20
+
+# View logs
+tail -f server.log
+
+# Stop service
+kill $(lsof -t -i :3000)
+```
+
+### Option B: tmux
+
+```bash
+# Create session
 tmux new -s ai-agent
+
+# Start server
 npm run dev -- --host 0.0.0.0
-# Ctrl+B, D to detach
-tmux attach -t ai-agent   # Reattach
+
+# Detach: Ctrl+B, then D
+# Reattach: tmux attach -t ai-agent
+# Kill session: tmux kill-session -t ai-agent
+```
+
+### Production Build and Serve
+
+```bash
+npm run build            # Build for production
+npm run start            # Start production server
+```
+
+## Build and Deployment
+
+```bash
+npm install              # Install dependencies
+npx prisma db push       # Initialize database
+npm run build            # Production build
+npm run start            # Production server (port 3000)
 ```
 
 ## Content Structure
 
-### Learning Roadmap
-- Stage 0: Prerequisites
-- Stage 1: LLM and Agent Basics
-- Stage 2: Tool Use and Function Calling
-- Stage 3: ReAct and Planning
-- Stage 4: Memory and Reflection
-- Stage 5: RAG Agent
-- Stage 6: Multi-Agent Workflow
-- Stage 7: Agent Engineering and Deployment
-- Stage 8: Real Applications and Evaluation
+### Learning Roadmap (9 Stages)
 
-### Core Concepts
-15+ pages covering: Agent, Chatbot, Tool Use, Function Calling, Planning, Memory, Reflection, RAG, Agentic RAG, Multi-Agent, MCP, Context Engineering, Evaluation, Human-in-the-loop, Guardrails
+| Stage | Title | Topics |
+|-------|-------|--------|
+| 0 | Prerequisites | Python, APIs, CLI basics |
+| 1 | LLM & Agent Basics | Tokens, context window, what is an agent |
+| 2 | Tool Use & Function Calling | Defining tools, function calling flow |
+| 3 | ReAct & Planning | Thought/Action/Observation, CoT reasoning |
+| 4 | Memory & Reflection | Short/long-term memory, self-correction |
+| 5 | RAG Agent | Document loading, chunking, embeddings, vector search |
+| 6 | Multi-Agent Workflow | Architectures, role-based agents, coordination |
+| 7 | Engineering & Deployment | Evaluation, guardrails, human-in-the-loop |
+| 8 | Real Applications | Coding agents, research agents, browser agents |
 
-### Practice Modules
-1. Minimal LLM Chatbot
-2. Tool-using Agent
-3. ReAct Agent
-4. RAG Agent
-5. Multi-Agent Workflow
+### Core Concepts (15 Pages)
+
+Each concept includes: Definition, Why It Matters, Mental Model, Use Cases, Minimal Example, Common Misunderstandings, Further Reading.
+
+1. What is an AI Agent (Stage 1, Beginner)
+2. Agent vs Chatbot (Stage 1, Beginner)
+3. Tool Use (Stage 2, Beginner)
+4. Function Calling (Stage 2, Beginner)
+5. Planning (Stage 3, Intermediate)
+6. Memory (Stage 4, Intermediate)
+7. Reflection (Stage 4, Intermediate)
+8. RAG (Stage 5, Intermediate)
+9. Agentic RAG (Stage 5, Intermediate)
+10. Multi-Agent Systems (Stage 6, Advanced)
+11. MCP (Stage 6, Advanced)
+12. Context Engineering (Stage 7, Advanced)
+13. Evaluation (Stage 7, Advanced)
+14. Human-in-the-loop (Stage 7, Intermediate)
+15. Guardrails (Stage 7, Intermediate)
+
+### Framework Comparison (9 Frameworks)
+
+LangChain, LangGraph, LlamaIndex, CrewAI, AutoGen, OpenAI Agents SDK, Claude Code, Browser-use, OpenHands
+
+### Practice Modules (5 Modules)
+
+| # | Module | Stage | Difficulty |
+|---|--------|-------|------------|
+| 1 | Minimal LLM Chatbot | 1 | Beginner |
+| 2 | Tool-using Agent | 2 | Beginner |
+| 3 | ReAct Agent | 3 | Intermediate |
+| 4 | RAG Agent | 5 | Intermediate |
+| 5 | Multi-Agent Workflow | 6 | Advanced |
+
+### Application Areas (8 Areas)
+
+Coding Agent, Research Agent, Data Analysis Agent, Browser Agent, Personal Assistant, Enterprise Workflow, Customer Support, Document Processing
+
+## Practice Modules
+
+Each practice module in `examples/` includes:
+
+- **Learning Goals** — What you will learn
+- **Prerequisites** — Required knowledge and setup
+- **File Structure** — Files in the example directory
+- **Setup** — How to install and configure
+- **Full Code** — Complete, runnable Python code
+- **Run Command** — Exact command to execute
+- **Expected Output** — What you should see
+- **Common Errors** — Troubleshooting guide
+- **Next Extensions** — How to extend the exercise
+
+```bash
+# Run a practice module
+cd examples/chatbot
+pip install openai
+export OPENAI_API_KEY="your-key-here"
+python main.py
+```
 
 ## Admin System
 
 Access the admin dashboard at `/admin`:
 
-- `/admin/tutorials` — Manage tutorial content
-- `/admin/resources` — Manage learning resources
-- `/admin/tags` — Manage categories and tags
-- `/admin/feedback` — Review user feedback
+| Route | Feature |
+|-------|---------|
+| `/admin` | Dashboard with counts |
+| `/admin/tutorials` | Tutorial list with CRUD |
+| `/admin/tutorials/new` | Tutorial creation form |
+| `/admin/resources` | Resource list with CRUD |
+| `/admin/resources/new` | Resource creation form |
+| `/admin/tags` | Tag management |
+| `/admin/feedback` | Feedback review |
+
+### API Endpoints
+
+| Method | Route | Description |
+|--------|-------|-------------|
+| GET | `/api/tutorials` | List tutorials |
+| POST | `/api/tutorials` | Create tutorial |
+| PUT | `/api/tutorials/[id]` | Update tutorial |
+| DELETE | `/api/tutorials/[id]` | Delete tutorial |
+| GET | `/api/resources` | List resources |
+| POST | `/api/resources` | Create resource |
+| PUT | `/api/resources/[id]` | Update resource |
+| DELETE | `/api/resources/[id]` | Delete resource |
+| GET | `/api/tags` | List tags |
+| POST | `/api/tags` | Create tag |
+| GET | `/api/feedback` | List feedback |
+| POST | `/api/feedback` | Submit feedback |
+
+## Research Sources
+
+Research data lives in `docs/research/`:
+
+- `source-map.md` — Master index of all sources (35+ entries)
+- `framework-comparison.md` — Detailed framework comparison (9 frameworks)
+- `tutorial-resources.md` — Curated tutorials (20+ entries)
+- `video-resources.md` — Video courses and talks (15+ entries)
+- `papers-and-surveys.md` — Academic papers (18 entries)
+- `github-projects.md` — Open source projects (25+ entries)
+
+## Git Workflow
+
+This project uses [Conventional Commits](https://www.conventionalcommits.org/):
+
+```
+<type>: <description>
+
+Types: feat, docs, chore, fix, test, refactor
+```
+
+Examples:
+```
+feat: scaffold nextjs learning platform
+docs: add ai agent research and source curation
+feat: add hands-on ai agent practice modules
+feat: implement learning website frontend
+feat: add admin backend and content management
+docs: complete runtime guide and final documentation
+```
+
+## Known Limitations
+
+- Content is static (not fetched from database on frontend pages) for simplicity
+- No authentication on admin pages (MVP design decision)
+- Python examples require separate OpenAI API key setup
+- SQLite database is local-only (not suitable for production deployment)
+- Some research URLs may need verification
+- No dark mode support
+- No internationalization (English only)
+
+## Future Roadmap
+
+- [ ] Fetch content from database on frontend pages
+- [ ] Add authentication to admin system
+- [ ] Add MDX support for rich tutorial content
+- [ ] Add search functionality
+- [ ] Add user progress tracking
+- [ ] Add dark mode
+- [ ] Add internationalization (Chinese support)
+- [ ] Deploy to Vercel/Railway with PostgreSQL
+- [ ] Add interactive code playground
+- [ ] Add community features (comments, discussions)
 
 ## License
 

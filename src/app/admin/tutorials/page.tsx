@@ -14,13 +14,42 @@ interface Tutorial {
 
 export default function AdminTutorialsPage() {
   const [tutorials, setTutorials] = useState<Tutorial[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch("/api/tutorials")
-      .then((r) => r.json())
-      .then(setTutorials)
-      .catch(() => {});
+    fetchTutorials();
   }, []);
+
+  async function fetchTutorials() {
+    try {
+      setLoading(true);
+      setError(null);
+      const res = await fetch("/api/tutorials");
+      if (!res.ok) throw new Error(`Failed to fetch: ${res.status}`);
+      const data = await res.json();
+      setTutorials(Array.isArray(data) ? data : []);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to load tutorials");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleDelete(id: string) {
+    if (!confirm("Are you sure you want to delete this tutorial?")) return;
+    try {
+      setDeletingId(id);
+      const res = await fetch(`/api/tutorials/${id}`, { method: "DELETE" });
+      if (!res.ok) throw new Error("Delete failed");
+      setTutorials((prev) => prev.filter((t) => t.id !== id));
+    } catch (err) {
+      alert(err instanceof Error ? err.message : "Failed to delete");
+    } finally {
+      setDeletingId(null);
+    }
+  }
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -31,7 +60,20 @@ export default function AdminTutorialsPage() {
         </a>
       </div>
 
-      {tutorials.length === 0 ? (
+      {loading ? (
+        <div className="space-y-3">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="h-16 animate-pulse rounded-lg bg-gray-100" />
+          ))}
+        </div>
+      ) : error ? (
+        <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center">
+          <p className="text-red-700">{error}</p>
+          <button onClick={fetchTutorials} className="mt-3 text-sm text-primary-600 hover:underline">
+            Try again
+          </button>
+        </div>
+      ) : tutorials.length === 0 ? (
         <div className="rounded-xl border border-dashed border-gray-300 p-12 text-center">
           <p className="text-gray-500">No tutorials yet. Create your first one!</p>
         </div>
@@ -60,13 +102,11 @@ export default function AdminTutorialsPage() {
                   </td>
                   <td className="p-3">
                     <button
-                      onClick={async () => {
-                        await fetch(`/api/tutorials/${t.id}`, { method: "DELETE" });
-                        setTutorials(tutorials.filter((x) => x.id !== t.id));
-                      }}
-                      className="text-red-500 hover:underline text-xs"
+                      onClick={() => handleDelete(t.id)}
+                      disabled={deletingId === t.id}
+                      className="text-red-500 hover:underline text-xs disabled:opacity-50"
                     >
-                      Delete
+                      {deletingId === t.id ? "Deleting..." : "Delete"}
                     </button>
                   </td>
                 </tr>
