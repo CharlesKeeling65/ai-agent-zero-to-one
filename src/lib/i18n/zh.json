@@ -1,0 +1,62 @@
+{
+  "nav": {
+    "home": "首页",
+    "roadmap": "学习路线",
+    "concepts": "核心概念",
+    "frameworks": "框架对比",
+    "practice": "实战练习",
+    "resources": "资源库",
+    "playground": "代码实验",
+    "search": "搜索",
+    "admin": "管理后台"
+  },
+  "home": {
+    "title": "AI Agent 从零到一",
+    "subtitle": "一个结构化的学习平台，帮助开发者掌握 AI Agent 开发 —— 从理解基础到构建生产级多智能体系统。",
+    "startLearning": "开始学习 →",
+    "browseConcepts": "浏览概念",
+    "roadmapTitle": "学习路线图",
+    "foundations": "基础入门",
+    "foundationsDesc": "前置知识、LLM 基础、工具使用与函数调用",
+    "coreSkills": "核心技能",
+    "coreSkillsDesc": "ReAct 模式、记忆、反思与 RAG 智能体",
+    "advanced": "进阶提升",
+    "advancedDesc": "多智能体系统、工程化与实际应用",
+    "quickStart": "快速开始",
+    "coreConcepts": "核心概念",
+    "coreConceptsDesc": "15+ 概念页面",
+    "frameworksTitle": "框架对比",
+    "frameworksDesc": "比较主流工具",
+    "practiceTitle": "实战练习",
+    "practiceDesc": "5 个动手模块",
+    "resourcesTitle": "资源库",
+    "resourcesDesc": "精选学习资源",
+    "coveredFrameworks": "涵盖框架"
+  },
+  "roadmap": {
+    "title": "学习路线图",
+    "subtitle": "从零基础到构建生产级 AI Agent 应用的详细 9 阶段学习路线。",
+    "prerequisites": "前置条件",
+    "estimatedTime": "预计时间"
+  },
+  "concepts": {
+    "title": "核心概念",
+    "subtitle": "15 个 AI Agent 核心概念，配有示例和思维模型。"
+  },
+  "search": {
+    "title": "搜索",
+    "subtitle": "搜索概念、练习、框架、应用和资源。",
+    "placeholder": "搜索概念、工具、框架...",
+    "noResults": "未找到结果",
+    "searching": "搜索中..."
+  },
+  "playground": {
+    "title": "代码实验",
+    "subtitle": "探索和编辑 AI Agent 示例代码。复制代码并在本地运行。",
+    "templates": "模板",
+    "runLocally": "本地运行",
+    "copyCode": "复制代码",
+    "copied": "✓ 已复制!"
+  },
+  "footer": "AI Agent 从零到一 —— 开源学习平台"
+}

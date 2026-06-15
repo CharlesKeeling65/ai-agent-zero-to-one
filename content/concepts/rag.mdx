@@ -1,0 +1,114 @@
+---
+title: "RAG (Retrieval-Augmented Generation)"
+summary: "Grounding LLM responses in real data through retrieval"
+difficulty: intermediate
+stage: 5
+---
+
+# RAG (Retrieval-Augmented Generation)
+
+RAG enhances LLM responses by **retrieving relevant documents** from a knowledge base before generating answers. Instead of relying solely on the model's training data, RAG grounds responses in factual, up-to-date information.
+
+## The Problem RAG Solves
+
+LLMs have limitations:
+
+- ❌ **Knowledge cutoff** — They don't know about recent events
+- ❌ **Hallucination** — They can make up plausible-sounding facts
+- ❌ **No private data** — They can't access your company's documents
+- ❌ **No citations** — You can't verify where information came from
+
+RAG addresses all of these by **retrieving first, then generating**.
+
+## How RAG Works
+
+```
+1. User asks a question
+2. System searches the knowledge base for relevant documents
+3. Retrieved documents are added to the prompt as context
+4. LLM generates an answer grounded in the retrieved data
+5. Answer includes citations back to source documents
+```
+
+## Architecture
+
+```
+┌─────────────┐     ┌──────────────┐     ┌─────────────┐
+│   User      │────▶│  Retriever   │────▶│     LLM     │
+│   Query     │     │  (Vector DB) │     │  + Context  │
+└─────────────┘     └──────────────┘     └─────────────┘
+                           │
+                    ┌──────────────┐
+                    │  Knowledge   │
+                    │    Base      │
+                    └──────────────┘
+```
+
+## Key Components
+
+### 1. Document Loading
+Collect documents from various sources:
+- PDFs, Word docs, markdown files
+- Web pages, APIs
+- Databases, spreadsheets
+
+### 2. Chunking
+Split documents into manageable pieces:
+- **Fixed-size** — Every N characters/tokens
+- **Semantic** — Split by paragraphs or sections
+- **Overlap** — Chunks share some content for context
+
+### 3. Embedding
+Convert text chunks into vector representations:
+- Capture semantic meaning in numbers
+- Enable similarity search
+- Models: OpenAI Embeddings, Sentence Transformers
+
+### 4. Vector Storage
+Store and search embeddings efficiently:
+- **Pinecone** — Managed vector database
+- **Weaviate** — Open-source with hybrid search
+- **Chroma** — Lightweight, local-first
+- **FAISS** — Facebook's similarity search library
+
+### 5. Retrieval
+Find the most relevant chunks for a query:
+- **Similarity search** — Cosine similarity between vectors
+- **Hybrid search** — Combine keyword + semantic search
+- **Reranking** — Use a model to reorder results
+
+## Simple RAG Example
+
+```python
+# 1. Load and chunk documents
+documents = load_documents("./docs")
+chunks = split_into_chunks(documents, chunk_size=500)
+
+# 2. Create embeddings and store
+embeddings = create_embeddings(chunks)
+vector_store = VectorStore(embeddings)
+
+# 3. Query
+query = "What is the ReAct pattern?"
+relevant_chunks = vector_store.search(query, top_k=3)
+
+# 4. Generate answer with context
+context = "\\n".join(relevant_chunks)
+answer = llm.generate(f"Context: {context}\\n\\nQuestion: {query}")
+```
+
+## Common Pitfalls
+
+> **RAG is not just "add a vector database."**
+
+- ❌ Chunks too small — Lose context
+- ❌ Chunks too large — Dilute relevance
+- ❌ No reranking — Irrelevant results in top-k
+- ❌ No evaluation — Can't measure quality
+- ❌ Stale data — Knowledge base not updated
+
+## Learn More
+
+- **[Agentic RAG](/concepts/agentic-rag)** — When agents control retrieval
+- **[Practice: RAG Agent](/practice/rag-agent)** — Build a RAG agent
+- **[Memory](/concepts/memory)** — How RAG relates to agent memory

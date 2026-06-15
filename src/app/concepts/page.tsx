@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ConceptsGrid from "@/components/ConceptsGrid";
 
 export const metadata: Metadata = {
   title: "Core Concepts",
@@ -23,12 +24,6 @@ const concepts = [
   { slug: "guardrails", title: "Guardrails", stage: 7, difficulty: "intermediate" },
 ];
 
-const difficultyColor: Record<string, string> = {
-  beginner: "bg-green-100 text-green-700",
-  intermediate: "bg-blue-100 text-blue-700",
-  advanced: "bg-purple-100 text-purple-700",
-};
-
 export default function ConceptsPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -37,23 +32,7 @@ export default function ConceptsPage() {
         15 essential AI Agent concepts explained with examples and mental models.
       </p>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {concepts.map((concept) => (
-          <a
-            key={concept.slug}
-            href={`/concepts/${concept.slug}`}
-            className="rounded-xl border border-gray-200 p-5 hover:border-primary-300 hover:shadow-md transition-all"
-          >
-            <div className="flex items-center gap-2 mb-2">
-              <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${difficultyColor[concept.difficulty]}`}>
-                {concept.difficulty}
-              </span>
-              <span className="text-xs text-gray-400">Stage {concept.stage}</span>
-            </div>
-            <h3 className="font-semibold">{concept.title}</h3>
-          </a>
-        ))}
-      </div>
+      <ConceptsGrid concepts={concepts} />
     </div>
   );
 }

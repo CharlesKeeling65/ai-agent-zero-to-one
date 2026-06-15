@@ -67,6 +67,24 @@ export default function RootLayout({
                   Resources
                 </a>
                 <a
+                  href="/playground"
+                  className="text-sm text-gray-600 hover:text-primary-600 transition-colors"
+                >
+                  Playground
+                </a>
+                <a
+                  href="/search"
+                  className="text-sm text-gray-400 hover:text-gray-600 transition-colors"
+                >
+                  🔍
+                </a>
+                <a
+                  href="/zh"
+                  className="text-sm text-gray-400 hover:text-gray-600 transition-colors"
+                >
+                  中文
+                </a>
+                <a
                   href="/admin"
                   className="text-sm text-gray-400 hover:text-gray-600 transition-colors"
                 >

@@ -20,11 +20,24 @@ AI Agent Zero to One is a comprehensive tutorial website for developers who want
 | Framework | Next.js 14+ (App Router) |
 | Language | TypeScript |
 | Styling | Tailwind CSS |
-| Database | Prisma + SQLite |
+| Database | Prisma + SQLite (dev) / PostgreSQL (prod) |
 | Validation | Zod |
+| Search | Fuse.js + SQLite full-text |
+| Content | MDX (gray-matter) |
 
 ## Features
 
+### V1 Features (Current)
+- **Database-driven Frontend**: Concepts, practices, frameworks, applications, and roadmap data served from Prisma/SQLite with seed data
+- **Admin Authentication**: Password-protected admin dashboard with session cookies (`/admin/login`)
+- **MDX Support**: Rich tutorial content with headings, lists, tables, blockquotes, code blocks
+- **Site Search**: Fast local search across all content types (concepts, practices, resources, frameworks, applications)
+- **Playground MVP**: Code editor with 3 built-in templates (chatbot, tool agent, RAG agent), copy code and run locally
+- **Progress Tracking**: localStorage-based learning progress — mark tutorials complete, see completion stats on roadmap/practice pages
+- **Chinese Support (MVP)**: `/zh` route with translated home, roadmap, concepts, frameworks, practice, and resources pages
+- **Deployment Docs**: Complete guide for Vercel, Railway, Supabase, Neon, and SQLite vs PostgreSQL
+
+### Core Features
 - **Learning Roadmap**: 9-stage progression from prerequisites to real applications
 - **Core Concepts**: 15 concept pages with definitions, examples, mental models, and further reading
 - **Framework Comparison**: Side-by-side comparison of 9 major AI Agent frameworks
@@ -76,7 +89,7 @@ ai-agent-zero-to-one/
 
 ### Prerequisites
 
-- Node.js 18+ 
+- Node.js 18+
 - npm or yarn
 
 ### Installation
@@ -95,11 +108,20 @@ cp .env.example .env
 # Set up database
 npx prisma db push
 
+# Seed database with initial data
+npm run db:seed
+
 # Start development server
 npm run dev
 ```
 
 Visit [http://localhost:3000](http://localhost:3000)
+
+### Admin Login
+
+1. Navigate to `/admin/login`
+2. Enter the admin password (default: `admin123` for development)
+3. Change `ADMIN_PASSWORD` in `.env` for production
 
 ## Environment Variables
 
@@ -107,6 +129,8 @@ Visit [http://localhost:3000](http://localhost:3000)
 # .env.example
 DATABASE_URL="file:./dev.db"
 NEXT_PUBLIC_SITE_URL="http://localhost:3000"
+ADMIN_PASSWORD="change-me-in-production"
+ADMIN_SESSION_SECRET="change-this-to-a-random-string"
 ```
 
 No API keys are required for the website itself. Python examples in `examples/` may require an OpenAI API key — see each example's README.
@@ -115,10 +139,22 @@ No API keys are required for the website itself. Python examples in `examples/` 
 
 ```bash
 npx prisma db push        # Create/update SQLite database
-npx prisma studio         # Open database browser (optional)
+npm run db:seed            # Seed with initial data (concepts, frameworks, etc.)
+npm run db:studio          # Open database browser (optional)
 ```
 
 The database is stored at `prisma/dev.db` and is excluded from git.
+
+### Seed Data
+
+The seed script populates:
+- 15 core concepts with summaries and metadata
+- 5 practice modules
+- 9 framework comparisons
+- 8 application areas
+- 9 roadmap stages
+- 8 curated resources
+- 45 search index entries
 
 ## Development Server
 
@@ -259,10 +295,11 @@ python main.py
 
 ## Admin System
 
-Access the admin dashboard at `/admin`:
+Access the admin dashboard at `/admin` (requires authentication):
 
 | Route | Feature |
 |-------|---------|
+| `/admin/login` | Admin login page |
 | `/admin` | Dashboard with counts |
 | `/admin/tutorials` | Tutorial list with CRUD |
 | `/admin/tutorials/new` | Tutorial creation form |
@@ -270,6 +307,8 @@ Access the admin dashboard at `/admin`:
 | `/admin/resources/new` | Resource creation form |
 | `/admin/tags` | Tag management |
 | `/admin/feedback` | Feedback review |
+
+Authentication uses middleware + session cookies. Set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` in `.env`.
 
 ### API Endpoints
 
@@ -319,28 +358,65 @@ feat: add admin backend and content management
 docs: complete runtime guide and final documentation
 ```
 
+## New in V1
+
+### Search
+- `/search` page with real-time search across all content types
+- Results show title, type, difficulty, and summary
+- API endpoint: `GET /api/search?q=<query>`
+
+### Playground
+- `/playground` page with code editor and 3 built-in templates
+- Templates: Minimal Chatbot, Tool-using Agent, RAG Agent
+- Copy code button and run-locally instructions
+
+### Progress Tracking
+- localStorage-based — no server, no account required
+- Mark concepts/practices as completed
+- Progress bars on concepts and practice pages
+- Roadmap shows completion status
+- **Note**: This is local-only MVP — progress is per-browser
+
+### Chinese Support
+- `/zh` route with translated pages
+- Covers: home, roadmap, concepts, frameworks, practice, resources
+- Switch between English/Chinese via nav links
+- Core concept titles and summaries translated
+
+### MDX Content
+- 3 example MDX tutorials in `content/concepts/`
+- Supports: headings, lists, tables, blockquotes, code blocks, bold/italic, links
+- Custom MDXRenderer component for server-side rendering
+
+### Deployment
+- See `docs/deployment.md` for full guide
+- Vercel, Railway, Supabase, Neon PostgreSQL options
+- SQLite (dev) vs PostgreSQL (prod) comparison
+
 ## Known Limitations
 
-- Content is static (not fetched from database on frontend pages) for simplicity
-- No authentication on admin pages (MVP design decision)
+- Progress tracking is localStorage-only (per-browser, no sync)
+- Chinese coverage is MVP-level (key pages only)
+- MDX content rendering is custom (not full MDX spec)
+- SQLite database is local-only (switch to PostgreSQL for production)
 - Python examples require separate OpenAI API key setup
-- SQLite database is local-only (not suitable for production deployment)
 - Some research URLs may need verification
 - No dark mode support
-- No internationalization (English only)
+- No user accounts or multi-device sync
+- Playground is view/edit only (no remote execution)
 
 ## Future Roadmap
 
-- [ ] Fetch content from database on frontend pages
-- [ ] Add authentication to admin system
-- [ ] Add MDX support for rich tutorial content
-- [ ] Add search functionality
-- [ ] Add user progress tracking
-- [ ] Add dark mode
-- [ ] Add internationalization (Chinese support)
+- [ ] Full MDX pipeline with `@next/mdx` and remark/rehype plugins
+- [ ] User accounts with server-side progress sync
+- [ ] Full Chinese translation of all content
+- [ ] Dark mode support
 - [ ] Deploy to Vercel/Railway with PostgreSQL
-- [ ] Add interactive code playground
-- [ ] Add community features (comments, discussions)
+- [ ] Interactive code playground with remote execution
+- [ ] Community features (comments, discussions)
+- [ ] Advanced search with fuzzy matching (Fuse.js)
+- [ ] Content versioning and changelog
+- [ ] RSS feed for new tutorials
 
 ## License
 

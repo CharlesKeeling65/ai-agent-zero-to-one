@@ -1,0 +1,77 @@
+---
+title: "Tool Use in AI Agents"
+summary: "How agents interact with external systems through structured tool calls"
+difficulty: beginner
+stage: 2
+---
+
+# Tool Use in AI Agents
+
+Tool use is what transforms a language model from a text generator into an agent that can **do things** in the real world. Tools are external capabilities that an agent can invoke — APIs, databases, file systems, web browsers, and more.
+
+## Why Tools Matter
+
+Without tools, an LLM can only generate text. With tools, it can:
+
+- 🔍 **Search** the web or a database
+- 📊 **Calculate** complex math
+- 📁 **Read and write** files
+- 🌐 **Call** external APIs
+- 🖱️ **Interact** with web interfaces
+
+## How Tool Use Works
+
+The process follows a simple pattern:
+
+```
+1. User asks a question
+2. LLM decides which tool to use
+3. LLM generates structured tool call
+4. System executes the tool
+5. Tool result is sent back to LLM
+6. LLM incorporates result into its response
+```
+
+## Example: Calculator Tool
+
+> **User:** "What's the square root of 144?"
+
+The agent:
+1. Recognizes it needs a calculator
+2. Calls `calculator(expression="sqrt(144)")`
+3. Gets result: `12`
+4. Responds: "The square root of 144 is 12."
+
+## Tool Design Principles
+
+> **Good tools are clear, focused, and well-documented.**
+
+| Principle | Description |
+|-----------|-------------|
+| **Single purpose** | Each tool does one thing well |
+| **Clear description** | The LLM knows when to use it |
+| **Structured input** | Parameters are well-defined |
+| **Error handling** | Graceful failure with clear messages |
+| **Idempotent** | Safe to retry without side effects |
+
+## Common Tool Categories
+
+- **Information retrieval** — Search, database queries, API lookups
+- **Computation** — Calculators, data processing, analysis
+- **File operations** — Read, write, list, delete files
+- **Communication** — Send emails, messages, notifications
+- **External services** — Payment, booking, authentication
+
+## Best Practices
+
+1. **Limit tool count** — Too many tools confuse the model
+2. **Write clear descriptions** — Help the model choose correctly
+3. **Validate inputs** — Don't trust LLM-generated parameters blindly
+4. **Handle errors** — Return clear error messages, not stack traces
+5. **Log everything** — Track tool calls for debugging and monitoring
+
+## Learn More
+
+- **[Function Calling](/concepts/function-calling)** — The mechanism behind tool use
+- **[Planning](/concepts/planning)** — How agents decide which tools to use
+- **[Practice: Tool-using Agent](/practice/tool-using-agent)** — Build one yourself

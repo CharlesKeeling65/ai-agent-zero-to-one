@@ -1,0 +1,62 @@
+{
+  "nav": {
+    "home": "Home",
+    "roadmap": "Roadmap",
+    "concepts": "Concepts",
+    "frameworks": "Frameworks",
+    "practice": "Practice",
+    "resources": "Resources",
+    "playground": "Playground",
+    "search": "Search",
+    "admin": "Admin"
+  },
+  "home": {
+    "title": "AI Agent Zero to One",
+    "subtitle": "A structured learning platform for developers who want to master AI Agent development — from understanding the basics to building production-ready multi-agent systems.",
+    "startLearning": "Start Learning →",
+    "browseConcepts": "Browse Concepts",
+    "roadmapTitle": "Learning Roadmap",
+    "foundations": "Foundations",
+    "foundationsDesc": "Prerequisites, LLM basics, tool use and function calling",
+    "coreSkills": "Core Skills",
+    "coreSkillsDesc": "ReAct pattern, memory, reflection, and RAG agents",
+    "advanced": "Advanced",
+    "advancedDesc": "Multi-agent systems, engineering, and real applications",
+    "quickStart": "Quick Start",
+    "coreConcepts": "Core Concepts",
+    "coreConceptsDesc": "15+ concept pages",
+    "frameworksTitle": "Frameworks",
+    "frameworksDesc": "Compare top tools",
+    "practiceTitle": "Practice",
+    "practiceDesc": "5 hands-on modules",
+    "resourcesTitle": "Resources",
+    "resourcesDesc": "Curated library",
+    "coveredFrameworks": "Covered Frameworks"
+  },
+  "roadmap": {
+    "title": "Learning Roadmap",
+    "subtitle": "A detailed 9-stage learning roadmap from zero knowledge to building production AI Agent applications.",
+    "prerequisites": "Prerequisites",
+    "estimatedTime": "Estimated Time"
+  },
+  "concepts": {
+    "title": "Core Concepts",
+    "subtitle": "15 essential AI Agent concepts explained with examples and mental models."
+  },
+  "search": {
+    "title": "Search",
+    "subtitle": "Search across concepts, practices, frameworks, applications, and resources.",
+    "placeholder": "Search for concepts, tools, frameworks...",
+    "noResults": "No results found",
+    "searching": "Searching..."
+  },
+  "playground": {
+    "title": "Playground",
+    "subtitle": "Explore and edit example AI Agent code. Copy the code and run it locally.",
+    "templates": "Templates",
+    "runLocally": "Run Locally",
+    "copyCode": "Copy Code",
+    "copied": "✓ Copied!"
+  },
+  "footer": "AI Agent Zero to One — Open Source Learning Platform"
+}

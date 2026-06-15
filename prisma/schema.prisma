@@ -51,3 +51,85 @@ model Feedback {
   createdAt DateTime @default(now())
   resolved  Boolean  @default(false)
 }
+
+model Concept {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  summary     String
+  content     String   @default("")
+  stage       Int      @default(1)
+  difficulty  String   @default("beginner")
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Practice {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  summary     String
+  content     String   @default("")
+  stage       Int      @default(1)
+  difficulty  String   @default("beginner")
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Framework {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String
+  url         String   @default("")
+  pros        String   @default("[]")   // JSON array
+  cons        String   @default("[]")   // JSON array
+  language    String   @default("Python")
+  category    String   @default("general")
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Application {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  summary     String
+  content     String   @default("")
+  domain      String   @default("general")
+  order       Int      @default(0)
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model RoadmapStage {
+  id          String   @id @default(cuid())
+  stageNumber Int      @unique
+  title       String
+  description String
+  topics      String   @default("[]")   // JSON array
+  resources   String   @default("[]")   // JSON array
+  estimatedTime String  @default("")
+  prerequisites String  @default("")
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SearchIndex {
+  id          String   @id @default(cuid())
+  entityType  String   // concept, practice, resource, framework, application
+  entityId    String
+  title       String
+  summary     String   @default("")
+  difficulty  String   @default("")
+  type        String   @default("")
+  published   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
