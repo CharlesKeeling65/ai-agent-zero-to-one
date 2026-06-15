@@ -35,6 +35,7 @@ AI Agent Zero to One is a comprehensive tutorial website for developers who want
 - **Playground MVP**: Code editor with 3 built-in templates (chatbot, tool agent, RAG agent), copy code and run locally
 - **Progress Tracking**: localStorage-based learning progress — mark tutorials complete, see completion stats on roadmap/practice pages
 - **Chinese Support (MVP)**: `/zh` route with translated home, roadmap, concepts, frameworks, practice, and resources pages
+- **Agent Development Timeline**: Interactive timeline of AI Agent evolution from 2022-2026 with 22 key milestones
 - **Deployment Docs**: Complete guide for Vercel, Railway, Supabase, Neon, and SQLite vs PostgreSQL
 
 ### Core Features
