@@ -39,10 +39,10 @@ AI Agent Zero to One is a comprehensive tutorial website for developers who want
 
 ### Core Features
 - **Learning Roadmap**: 9-stage progression from prerequisites to real applications
-- **Core Concepts**: 15 concept pages with definitions, examples, mental models, and further reading
+- **Core Concepts**: 22 concept pages (15 original + 7 new 2025-2026 frontier concepts) with definitions, examples, mental models, and further reading
 - **Framework Comparison**: Side-by-side comparison of 9 major AI Agent frameworks
 - **Practice Modules**: 5 runnable Python examples from chatbot to multi-agent workflow
-- **Resource Library**: 50+ curated tutorials, videos, papers, and GitHub projects
+- **Resource Library**: 41 curated tutorials, videos (YouTube + Bilibili), papers, blog posts, and GitHub projects
 - **Application Areas**: 8 domain-specific agent application guides
 - **Research Notes**: Source maps, methodology, and verification status
 - **Admin System**: Tutorial/Resource/Tag/Feedback CRUD with dashboard
@@ -233,25 +233,47 @@ npm run start            # Production server (port 3000)
 | 7 | Engineering & Deployment | Evaluation, guardrails, human-in-the-loop |
 | 8 | Real Applications | Coding agents, research agents, browser agents |
 
-### Core Concepts (15 Pages)
+### Core Concepts (22 Pages)
 
-Each concept includes: Definition, Why It Matters, Mental Model, Use Cases, Minimal Example, Common Misunderstandings, Further Reading.
+Each concept includes: Definition, Why It Matters, Mental Model, Use Cases, Code Example, Common Misunderstandings, Further Reading.
 
-1. What is an AI Agent (Stage 1, Beginner)
-2. Agent vs Chatbot (Stage 1, Beginner)
-3. Tool Use (Stage 2, Beginner)
-4. Function Calling (Stage 2, Beginner)
-5. Planning (Stage 3, Intermediate)
-6. Memory (Stage 4, Intermediate)
-7. Reflection (Stage 4, Intermediate)
-8. RAG (Stage 5, Intermediate)
-9. Agentic RAG (Stage 5, Intermediate)
-10. Multi-Agent Systems (Stage 6, Advanced)
-11. MCP (Stage 6, Advanced)
-12. Context Engineering (Stage 7, Advanced)
-13. Evaluation (Stage 7, Advanced)
-14. Human-in-the-loop (Stage 7, Intermediate)
-15. Guardrails (Stage 7, Intermediate)
+**Stage 1 — Foundations:**
+1. What is an AI Agent (Beginner)
+2. Agent vs Chatbot (Beginner)
+
+**Stage 2 — Tools:**
+3. Tool Use (Beginner)
+4. Function Calling (Beginner)
+5. Structured Output (Beginner)
+
+**Stage 3 — Reasoning:**
+6. Planning (Intermediate)
+
+**Stage 4 — Learning:**
+7. Memory (Intermediate)
+8. Reflection (Intermediate)
+
+**Stage 5 — Knowledge:**
+9. RAG (Intermediate)
+10. Agentic RAG (Intermediate)
+
+**Stage 6 — Collaboration:**
+11. Multi-Agent Systems (Advanced)
+12. MCP — Model Context Protocol (Advanced)
+
+**Stage 7 — Engineering:**
+13. Context Engineering (Advanced)
+14. Evaluation (Advanced)
+15. Human-in-the-loop (Intermediate)
+16. Guardrails (Intermediate)
+17. Agentic Workflow (Advanced)
+18. Prompt Caching (Intermediate)
+
+**Stage 8 — Frontier (2025-2026):**
+19. A2A — Agent-to-Agent Protocol (Advanced)
+20. Computer Use (Advanced)
+21. Vibe Coding (Intermediate)
+22. Agent Ops (Advanced)
 
 ### Framework Comparison (9 Frameworks)
 

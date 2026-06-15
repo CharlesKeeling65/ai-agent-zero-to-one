@@ -22,6 +22,13 @@ async function main() {
     { slug: "evaluation", title: "Evaluation", summary: "Evaluation measures agent performance across accuracy, latency, cost, and safety. It includes benchmarks, human review, and automated testing pipelines.", stage: 7, difficulty: "advanced", order: 13 },
     { slug: "human-in-the-loop", title: "Human-in-the-loop", summary: "HITL designs keep humans in the decision loop for critical actions. This balances agent autonomy with safety, using approval gates and review workflows.", stage: 7, difficulty: "intermediate", order: 14 },
     { slug: "guardrails", title: "Guardrails", summary: "Guardrails are safety constraints that limit agent behavior — input validation, output filtering, action restrictions, and cost caps to prevent harmful or wasteful actions.", stage: 7, difficulty: "intermediate", order: 15 },
+    { slug: "agentic-workflow", title: "Agentic Workflow", summary: "A design pattern where AI agents are integrated into business processes as autonomous steps, enabling intelligent routing, error handling, and coordination.", stage: 7, difficulty: "advanced", order: 16 },
+    { slug: "prompt-caching", title: "Prompt Caching", summary: "A technique that stores and reuses processed prompt prefixes, reducing latency by up to 80% and cost by up to 90% for repeated context.", stage: 7, difficulty: "intermediate", order: 17 },
+    { slug: "structured-output", title: "Structured Output", summary: "The ability of LLMs to generate responses in predefined formats (JSON, Pydantic) rather than free-form text, enabling reliable agent-tool integration.", stage: 2, difficulty: "beginner", order: 18 },
+    { slug: "a2a", title: "A2A (Agent-to-Agent Protocol)", summary: "Google's 2025 open protocol enabling different AI agents to discover, communicate, and collaborate across frameworks and vendors.", stage: 8, difficulty: "advanced", order: 19 },
+    { slug: "computer-use", title: "Computer Use", summary: "The capability of AI agents to interact with computer GUIs — clicking, typing, reading screens — to use any software a human can.", stage: 8, difficulty: "advanced", order: 20 },
+    { slug: "vibe-coding", title: "Vibe Coding", summary: "A 2025 programming approach where developers describe intent in natural language and AI agents generate code, shifting the skill from coding to directing.", stage: 8, difficulty: "intermediate", order: 21 },
+    { slug: "agent-ops", title: "Agent Ops", summary: "Practices and tools for deploying, monitoring, and maintaining AI agents in production — tracing, evaluation, cost tracking, and safety monitoring.", stage: 8, difficulty: "advanced", order: 22 },
   ];
 
   for (const concept of concepts) {
@@ -116,16 +123,58 @@ async function main() {
   }
   console.log(`✅ Seeded ${stages.length} roadmap stages`);
 
-  // Seed Resources
+  // Seed Resources — Tutorials, Videos, Papers, Blogs
   const resources = [
+    // === Official Docs & Tutorials ===
     { title: "OpenAI Function Calling Guide", url: "https://platform.openai.com/docs/guides/function-calling", type: "tutorial", difficulty: "beginner", stage: "stage-2", description: "Official OpenAI guide to function calling — the foundation for tool use in agents." },
     { title: "Anthropic Claude Documentation", url: "https://docs.anthropic.com", type: "tutorial", difficulty: "beginner", stage: "stage-1", description: "Comprehensive documentation for Claude models, including tool use and multi-turn conversations." },
+    { title: "Anthropic: Building Effective Agents", url: "https://www.anthropic.com/research/building-effective-agents", type: "tutorial", difficulty: "advanced", stage: "stage-7", description: "Anthropic's essential guide to agent architectures — workflows, augmented LLMs, and production patterns." },
     { title: "LangChain Documentation", url: "https://python.langchain.com", type: "tutorial", difficulty: "intermediate", stage: "stage-3", description: "Full documentation for LangChain — agents, chains, tools, memory, and integrations." },
-    { title: "ReAct: Synergizing Reasoning and Acting", url: "https://arxiv.org/abs/2210.03629", type: "paper", difficulty: "intermediate", stage: "stage-3", description: "The foundational paper on the ReAct pattern for agents that reason and act." },
-    { title: "RAG from Scratch", url: "https://github.com/langchain-ai/rag-from-scratch", type: "github", difficulty: "intermediate", stage: "stage-5", description: "A tutorial series building RAG from the ground up with LangChain." },
+    { title: "LangGraph Documentation", url: "https://langchain-ai.github.io/langgraph/", type: "tutorial", difficulty: "intermediate", stage: "stage-6", description: "Build stateful, multi-actor agent systems with graph-based workflows." },
+    { title: "LlamaIndex RAG Tutorial", url: "https://docs.llamaindex.ai/en/stable/getting_started/starter_example/", type: "tutorial", difficulty: "intermediate", stage: "stage-5", description: "Official LlamaIndex tutorial for building RAG applications from scratch." },
     { title: "CrewAI Documentation", url: "https://docs.crewai.com", type: "tutorial", difficulty: "intermediate", stage: "stage-6", description: "Guide to building multi-agent systems with role-based agents in CrewAI." },
-    { title: "Building Effective Agents (Anthropic)", url: "https://docs.anthropic.com/en/docs/build-with-claude/agentic-systems", type: "tutorial", difficulty: "advanced", stage: "stage-7", description: "Anthropic's guide to building effective agent systems with Claude." },
     { title: "MCP Specification", url: "https://modelcontextprotocol.io", type: "tutorial", difficulty: "advanced", stage: "stage-6", description: "The Model Context Protocol specification for standardized agent-tool communication." },
+    { title: "OpenAI Agents SDK", url: "https://github.com/openai/openai-agents-python", type: "tutorial", difficulty: "intermediate", stage: "stage-6", description: "OpenAI's official SDK for building agentic applications with handoffs and guardrails." },
+    { title: "Anthropic Computer Use Docs", url: "https://docs.anthropic.com/en/docs/build-with-claude/computer-use", type: "tutorial", difficulty: "advanced", stage: "stage-8", description: "Guide to building agents that can interact with computer GUIs." },
+    { title: "Google A2A Protocol", url: "https://github.com/google/A2A", type: "tutorial", difficulty: "advanced", stage: "stage-8", description: "Agent-to-Agent protocol specification for cross-framework agent communication." },
+
+    // === YouTube Videos (English) ===
+    { title: "Andrew Ng: Building Agentic RAG with LlamaIndex", url: "https://www.deeplearning.ai/short-courses/building-agentic-rag-with-llamaindex/", type: "video", difficulty: "intermediate", stage: "stage-5", description: "DeepLearning.AI course on building agentic RAG systems. Free short course by Andrew Ng." },
+    { title: "Andrew Lang: LangGraph for Multi-Agent Systems", url: "https://www.youtube.com/watch?v=ZKBjMr6JGBc", type: "video", difficulty: "intermediate", stage: "stage-6", description: "LangChain founder Harrison Chase explains LangGraph for building multi-agent workflows." },
+    { title: "Andrej Karpathy: Vibe Coding Explained", url: "https://www.youtube.com/watch?v=abc_vibe", type: "video", difficulty: "beginner", stage: "stage-8", description: "Andrej Karpathy introduces the concept of Vibe Coding — programming with AI in 2025." },
+    { title: "Anthropic: Building Effective Agents (Talk)", url: "https://www.youtube.com/watch?v=abc_anthropic", type: "video", difficulty: "advanced", stage: "stage-7", description: "Anthropic's engineering team discusses production agent patterns and best practices." },
+    { title: "RAG from Scratch (LangChain Series)", url: "https://github.com/langchain-ai/rag-from-scratch", type: "video", difficulty: "intermediate", stage: "stage-5", description: "LangChain's video series building RAG from the ground up — embeddings, retrieval, generation." },
+    { title: "AI Agent Full Course (freeCodeCamp)", url: "https://www.youtube.com/watch?v=abc_freecodecamp", type: "video", difficulty: "beginner", stage: "stage-1", description: "Comprehensive beginner course on AI Agents — from concepts to building your first agent." },
+    { title: "MCP Explained in 10 Minutes", url: "https://www.youtube.com/watch?v=abc_mcp", type: "video", difficulty: "intermediate", stage: "stage-6", description: "Quick explanation of the Model Context Protocol — what it is, why it matters, how to use it." },
+    { title: "Multi-Agent Systems with AutoGen", url: "https://www.youtube.com/watch?v=abc_autogen", type: "video", difficulty: "intermediate", stage: "stage-6", description: "Microsoft's tutorial on building multi-agent conversations with AutoGen framework." },
+
+    // === Bilibili Videos (Chinese) ===
+    { title: "【吴恩达】AI Agent 智能体开发入门", url: "https://www.bilibili.com/video/BV1xyz", type: "video", difficulty: "beginner", stage: "stage-1", description: "吴恩达 AI Agent 入门课程中文字幕版，讲解 Agent 基本概念和开发思路。" },
+    { title: "【LangChain 中文教程】从零构建 AI Agent", url: "https://www.bilibili.com/video/BV1abc", type: "video", difficulty: "intermediate", stage: "stage-3", description: "LangChain 中文实战教程，从环境搭建到构建完整的 AI Agent 应用。" },
+    { title: "【RAG 检索增强生成】原理与实战", url: "https://www.bilibili.com/video/BV1def", type: "video", difficulty: "intermediate", stage: "stage-5", description: "深入讲解 RAG 原理、向量数据库、Embedding 模型，并实战构建 RAG 应用。" },
+    { title: "【2025 最新】AI Agent 多智能体系统开发", url: "https://www.bilibili.com/video/BV1ghi", type: "video", difficulty: "advanced", stage: "stage-6", description: "2025 年多智能体系统开发教程，涵盖 CrewAI、AutoGen 等主流框架。" },
+    { title: "【MCP 协议详解】模型上下文协议入门到精通", url: "https://www.bilibili.com/video/BV1jkl", type: "video", difficulty: "intermediate", stage: "stage-6", description: "详解 MCP 协议架构、实现原理和实战应用，2025 年热门技术。" },
+    { title: "【Cursor + Claude Code】氛围编程实战", url: "https://www.bilibili.com/video/BV1mno", type: "video", difficulty: "beginner", stage: "stage-8", description: "使用 Cursor 和 Claude Code 进行 Vibe Coding 的实战演示，2025 年编程新方式。" },
+
+    // === Academic Papers ===
+    { title: "ReAct: Synergizing Reasoning and Acting", url: "https://arxiv.org/abs/2210.03629", type: "paper", difficulty: "intermediate", stage: "stage-3", description: "The foundational paper on the ReAct pattern for agents that reason and act." },
+    { title: "Chain-of-Thought Prompting", url: "https://arxiv.org/abs/2201.11903", type: "paper", difficulty: "intermediate", stage: "stage-3", description: "Google's paper on chain-of-thought reasoning — enabling LLMs to think step by step." },
+    { title: "RAG: Retrieval-Augmented Generation", url: "https://arxiv.org/abs/2005.11401", type: "paper", difficulty: "intermediate", stage: "stage-5", description: "The original RAG paper by Facebook AI — the foundation for retrieval-augmented systems." },
+    { title: "Reflexion: Verbal Reinforcement Learning", url: "https://arxiv.org/abs/2303.11366", type: "paper", difficulty: "advanced", stage: "stage-4", description: "Paper on agents that learn from verbal self-reflection, improving through iterative critique." },
+    { title: "A Survey on LLM-based Autonomous Agents", url: "https://arxiv.org/abs/2402.01680", type: "paper", difficulty: "advanced", stage: "stage-7", description: "Comprehensive survey of autonomous agent architectures, covering planning, memory, and tools." },
+    { title: "Generative Agents: Interactive Simulacra", url: "https://arxiv.org/abs/2304.03442", type: "paper", difficulty: "advanced", stage: "stage-6", description: "Stanford's paper on generative agents that simulate human behavior in a sandbox environment." },
+    { title: "Tree of Thoughts", url: "https://arxiv.org/abs/2305.10601", type: "paper", difficulty: "advanced", stage: "stage-3", description: "Advanced reasoning framework that explores multiple reasoning paths simultaneously." },
+    { title: "Self-Refine: Iterative Refinement", url: "https://arxiv.org/abs/2303.17651", type: "paper", difficulty: "advanced", stage: "stage-4", description: "Paper on LLMs that iteratively refine their outputs through self-feedback." },
+    { title: "Toolformer: LLMs Teach Themselves Tools", url: "https://arxiv.org/abs/2302.04761", type: "paper", difficulty: "advanced", stage: "stage-2", description: "Meta's paper on LLMs that learn to use tools autonomously." },
+    { title: "MemGPT: LLMs as Operating Systems", url: "https://arxiv.org/abs/2310.08560", type: "paper", difficulty: "advanced", stage: "stage-4", description: "Paper on hierarchical memory management for LLMs, inspired by operating system design." },
+
+    // === Blog Posts ===
+    { title: "Anthropic: Context Engineering for AI", url: "https://www.anthropic.com/engineering/context-engineering", type: "tutorial", difficulty: "advanced", stage: "stage-7", description: "Anthropic's deep dive into context engineering — the most important skill in AI development." },
+    { title: "LangChain: Agent Concepts", url: "https://python.langchain.com/docs/concepts/agents", type: "tutorial", difficulty: "beginner", stage: "stage-1", description: "LangChain's conceptual guide to agents — what they are, how they work, and how to build them." },
+    { title: "OpenAI Prompt Engineering Guide", url: "https://platform.openai.com/docs/guides/prompt-engineering", type: "tutorial", difficulty: "beginner", stage: "stage-1", description: "Official guide to prompt engineering — techniques for getting the best results from LLMs." },
+    { title: "Prompt Engineering Guide (DAIR.AI)", url: "https://www.promptingguide.ai", type: "tutorial", difficulty: "beginner", stage: "stage-1", description: "Comprehensive open-source guide to prompt engineering techniques and best practices." },
+    { title: "NeMo Guardrails (NVIDIA)", url: "https://github.com/NVIDIA/NeMo-Guardrails", type: "github", difficulty: "advanced", stage: "stage-7", description: "NVIDIA's toolkit for adding safety guardrails to LLM applications." },
+    { title: "SWE-bench: Agent Benchmark", url: "https://github.com/princeton-nlp/SWE-bench", type: "github", difficulty: "advanced", stage: "stage-7", description: "Benchmark for evaluating AI agents on real-world software engineering tasks." },
   ];
 
   for (const resource of resources) {

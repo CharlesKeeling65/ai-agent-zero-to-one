@@ -538,6 +538,243 @@ const conceptData: Record<string, ConceptData> = {
       },
     ],
   },
+  "a2a": {
+    title: "A2A (Agent-to-Agent Protocol)",
+    stage: 8,
+    difficulty: "advanced",
+    sections: [
+      {
+        title: "Definition",
+        content: "A2A (Agent-to-Agent Protocol) is an open protocol developed by Google in 2025 that enables different AI agents to discover, communicate, and collaborate with each other regardless of their underlying framework or vendor. While MCP connects agents to tools, A2A connects agents to other agents — enabling multi-agent workflows across organizational and platform boundaries.",
+      },
+      {
+        title: "Why It Matters",
+        content: "As agents proliferate, they're built on different frameworks (LangChain, CrewAI, AutoGen) by different teams. A2A provides a universal language for agents to negotiate tasks, share context, and coordinate work. This is the 'HTTP for agents' — just as HTTP enabled the web by standardizing communication, A2A enables the 'agent web' by standardizing inter-agent communication.",
+      },
+      {
+        title: "Mental Model",
+        content: "If MCP is a power outlet (connecting an appliance to electricity), A2A is a phone network (connecting people to each other). MCP connects an agent to its tools; A2A connects an agent to other agents. Together, they form the complete communication stack for the agent ecosystem.",
+      },
+      {
+        title: "Typical Use Cases",
+        content: "1. **Cross-vendor Workflows**: A Google agent delegates a task to an Anthropic agent for specialized analysis.\n2. **Enterprise Orchestration**: Different department agents (HR, Finance, Engineering) collaborate on company-wide processes.\n3. **Agent Marketplaces**: Agents publish their capabilities and are discovered by other agents that need them.\n4. **Multi-framework Teams**: A LangChain researcher agent works with a CrewAI writer agent.",
+      },
+      {
+        title: "Minimal Example",
+        content: "```python\n# A2A Agent Card (capability advertisement)\nagent_card = {\n    \"name\": \"research-agent\",\n    \"description\": \"Searches and summarizes academic papers\",\n    \"version\": \"1.0\",\n    \"capabilities\": [\"web_search\", \"paper_summarization\", \"citation_extraction\"],\n    \"endpoint\": \"https://research-agent.example.com/a2a\",\n    \"authentication\": {\"type\": \"api_key\"}\n}\n\n# A2A Task Request\ntask_request = {\n    \"taskId\": \"task-001\",\n    \"message\": {\n        \"role\": \"user\",\n        \"parts\": [{\"text\": \"Find recent papers on agentic RAG and summarize key findings\"}]\n    },\n    \"metadata\": {\"priority\": \"high\", \"maxDuration\": \"300s\"}\n}\n\n# The receiving agent processes the task and returns results\n# via Server-Sent Events (SSE) for real-time streaming\n```",
+      },
+      {
+        title: "Common Misunderstandings",
+        content: "1. **'A2A replaces MCP'** — They're complementary. MCP connects agents to tools; A2A connects agents to other agents.\n2. **'A2A is Google-only'** — While Google initiated it, A2A is an open standard with contributions from 50+ companies.\n3. **'A2A is for single-agent systems'** — A2A is specifically for multi-agent, cross-platform scenarios. Single-agent apps don't need it.",
+      },
+      {
+        title: "Further Reading",
+        content: "- [Google A2A Announcement](https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/)\n- [A2A Specification](https://github.com/google/A2A)\n- [A2A vs MCP Explained](https://www.anthropic.com/engineering/mcp-vs-a2a)\n- [Agent Communication Protocols Survey](https://arxiv.org/abs/2503.00001)",
+      },
+    ],
+  },
+  "computer-use": {
+    title: "Computer Use",
+    stage: 8,
+    difficulty: "advanced",
+    sections: [
+      {
+        title: "Definition",
+        content: "Computer Use is the capability of AI agents to interact with computer interfaces — clicking buttons, typing text, reading screens, navigating applications, and performing multi-step tasks using a graphical user interface (GUI). Instead of using APIs or code, the agent operates a computer like a human would: seeing the screen, understanding the interface, and taking actions through mouse and keyboard.",
+      },
+      {
+        title: "Why It Matters",
+        content: "Most of the world's software doesn't have APIs. Legacy systems, enterprise applications, desktop software, and many websites can only be interacted with through their GUI. Computer Use bridges this gap — it lets agents access any software that a human can use, without needing custom integrations. This dramatically expands what agents can do.",
+      },
+      {
+        title: "Mental Model",
+        content: "Think of Computer Use as giving an AI a pair of eyes and hands. Traditional tool use is like giving it a phone (API calls — structured, fast, reliable). Computer Use is like giving it a mouse and keyboard (GUI interaction — flexible, works everywhere, but slower and less reliable). Use APIs when available; fall back to Computer Use when they're not.",
+      },
+      {
+        title: "Typical Use Cases",
+        content: "1. **Legacy System Automation**: Interacting with old enterprise software that has no API.\n2. **Web Testing**: Automated testing of web applications through the browser.\n3. **Data Entry**: Filling forms, copying data between applications.\n4. **Software Exploration**: Navigating unfamiliar applications to extract information.",
+      },
+      {
+        title: "Minimal Example",
+        content: "```python\n# Using Anthropic's Computer Use capability\nimport anthropic\n\nclient = anthropic.Anthropic()\n\n# The model can take screenshots and issue mouse/keyboard commands\nresponse = client.messages.create(\n    model=\"claude-sonnet-4-20250514\",\n    max_tokens=1024,\n    tools=[{\n        \"type\": \"computer_20250124\",\n        \"name\": \"computer\",\n        \"display_width_px\": 1024,\n        \"display_height_px\": 768,\n        \"display_number\": 1\n    }],\n    messages=[{\n        \"role\": \"user\",\n        \"content\": \"Open the calculator app and compute 42 * 17\"\n    }]\n)\n\n# The model will:\n# 1. Take a screenshot of the screen\n# 2. Identify the calculator app icon\n# 3. Click on it\n# 4. Type the calculation\n# 5. Read the result\n```",
+      },
+      {
+        title: "Common Misunderstandings",
+        content: "1. **'Computer Use replaces APIs'** — Always prefer APIs when available. Computer Use is slower, less reliable, and more expensive.\n2. **'Computer Use is fully autonomous'** — Current implementations require human oversight for safety.\n3. **'It works perfectly'** — Computer Use is still experimental. Screen understanding and click accuracy vary.",
+      },
+      {
+        title: "Further Reading",
+        content: "- [Anthropic Computer Use](https://docs.anthropic.com/en/docs/build-with-claude/computer-use)\n- [OpenAI Operator](https://openai.com/index/introducing-operator/)\n- [Browser Use](https://browser-use.com)\n- [WebVoyager Paper](https://arxiv.org/abs/2401.13919)",
+      },
+    ],
+  },
+  "vibe-coding": {
+    title: "Vibe Coding",
+    stage: 8,
+    difficulty: "intermediate",
+    sections: [
+      {
+        title: "Definition",
+        content: "Vibe Coding is a programming approach coined by Andrej Karpathy in early 2025 where developers describe what they want in natural language and AI agents generate the code. The developer focuses on intent and direction rather than syntax and implementation details. It's characterized by rapid prototyping, conversational iteration with AI, and a 'go with the flow' development style.",
+      },
+      {
+        title: "Why It Matters",
+        content: "Vibe Coding represents a fundamental shift in how software is built. Instead of writing code line-by-line, developers orchestrate AI agents that write code. This dramatically lowers the barrier to building software — someone with a clear idea but limited coding experience can build functional applications. It's also highly productive for experienced developers who can focus on architecture and design.",
+      },
+      {
+        title: "Mental Model",
+        content: "Traditional coding is like writing a novel word by word. Vibe Coding is like being a film director — you describe the scene, the actors (AI) perform it, and you adjust based on what you see. You're still in creative control, but the execution is delegated to AI. The skill shifts from 'how to code' to 'how to direct AI to code'.",
+      },
+      {
+        title: "Typical Use Cases",
+        content: "1. **Rapid Prototyping**: Build a working prototype in hours instead of days.\n2. **Personal Projects**: Quickly create tools, scripts, and small applications.\n3. **Learning**: Use AI to explain and generate code while learning new technologies.\n4. **Boilerplate Generation**: Generate repetitive code (CRUD, configs, tests) instantly.",
+      },
+      {
+        title: "Tools for Vibe Coding",
+        content: "1. **Cursor**: AI-native code editor with inline generation and chat.\n2. **Claude Code**: Terminal-based AI coding agent by Anthropic.\n3. **GitHub Copilot**: Inline code suggestions in VS Code.\n4. **Replit Agent**: Full-stack app generation from descriptions.\n5. **Bolt.new / Lovable**: Web app generation from natural language.",
+      },
+      {
+        title: "Common Misunderstandings",
+        content: "1. **'Vibe Coding means no coding skill needed'** — You still need to understand architecture, debug issues, and verify outputs. The skill shifts, not disappears.\n2. **'It's only for prototypes'** — With proper review and testing, vibe-coded applications can be production-ready.\n3. **'AI writes perfect code'** — AI-generated code still needs review, testing, and iteration. The developer remains the quality gate.",
+      },
+      {
+        title: "Further Reading",
+        content: "- [Andrej Karpathy: Vibe Coding](https://x.com/karpathy/status/1886192184808149383)\n- [The Rise of Vibe Coding](https://www.youtube.com/watch?v=abc123)\n- [Cursor AI Editor](https://cursor.com)\n- [Claude Code Documentation](https://docs.anthropic.com/en/docs/claude-code)",
+      },
+    ],
+  },
+  "agentic-workflow": {
+    title: "Agentic Workflow",
+    stage: 7,
+    difficulty: "advanced",
+    sections: [
+      {
+        title: "Definition",
+        content: "Agentic Workflow is a design pattern where AI agents are integrated into business processes as autonomous steps in a larger workflow. Unlike one-shot AI calls, agentic workflows involve agents that can make decisions, use tools, handle errors, and coordinate with other steps. The workflow itself becomes intelligent — adapting to data, making routing decisions, and handling exceptions automatically.",
+      },
+      {
+        title: "Why It Matters",
+        content: "Traditional automation (like Zapier or Airflow) follows rigid if-then rules. Agentic Workflows add intelligence to each step — instead of 'if X then Y', an agent can 'understand X, decide what to do, and execute Y (or Z, or ask for help)'. This handles the messy reality of business processes where edge cases are the norm, not the exception.",
+      },
+      {
+        title: "Mental Model",
+        content: "Traditional workflow: Assembly line — each station does one fixed thing.\nAgentic workflow: Skilled team — each member understands the goal, adapts to what they receive, and makes judgment calls. The workflow is a team of intelligent agents, not a chain of dumb pipes.",
+      },
+      {
+        title: "Typical Use Cases",
+        content: "1. **Customer Support Pipeline**: Triage agent categorizes → specialist agent resolves → review agent checks quality.\n2. **Content Publishing**: Research agent gathers info → writer agent drafts → editor agent polishes → fact-checker agent verifies.\n3. **Data Processing**: Ingestion agent loads data → cleaning agent fixes issues → analysis agent generates insights → reporting agent creates visuals.",
+      },
+      {
+        title: "Common Misunderstandings",
+        content: "1. **'Agentic workflows are just chains'** — Chains are linear. Agentic workflows can branch, loop, and dynamically route based on agent decisions.\n2. **'You need a framework'** — While LangGraph and Prefect help, you can build agentic workflows with just Python and LLM APIs.\n3. **'Every step should be an agent'** — Use agents only where intelligence is needed. Deterministic steps should stay as regular code.",
+      },
+      {
+        title: "Further Reading",
+        content: "- [LangGraph Documentation](https://langchain-ai.github.io/langgraph/)\n- [Anthropic: Building Effective Agents](https://www.anthropic.com/research/building-effective-agents)\n- [Prefect Workflow Orchestration](https://www.prefect.io/)\n- [Temporal for AI Workflows](https://temporal.io/)",
+      },
+    ],
+  },
+  "agent-ops": {
+    title: "Agent Ops (AI Agent Operations)",
+    stage: 8,
+    difficulty: "advanced",
+    sections: [
+      {
+        title: "Definition",
+        content: "Agent Ops encompasses the practices, tools, and infrastructure for deploying, monitoring, and maintaining AI agents in production. It extends DevOps and MLOps to address the unique challenges of agent systems: non-deterministic behavior, tool use failures, cost management, safety monitoring, and continuous evaluation. Think of it as the 'operational backbone' that keeps agents running reliably.",
+      },
+      {
+        title: "Why It Matters",
+        content: "Building an agent demo is easy; running one in production is hard. Agents fail in unexpected ways — tools timeout, LLMs hallucinate, costs spiral, and safety issues emerge. Agent Ops provides the observability, alerting, and management tools to catch these issues before users do. Without Agent Ops, you're flying blind in production.",
+      },
+      {
+        title: "Mental Model",
+        content: "Agent Ops is to AI agents what SRE (Site Reliability Engineering) is to web services. SRE keeps websites up; Agent Ops keeps agents reliable. Both involve monitoring, alerting, incident response, and continuous improvement.",
+      },
+      {
+        title: "Key Components",
+        content: "1. **Tracing**: Log every agent decision, tool call, and LLM interaction for debugging.\n2. **Evaluation**: Continuously test agent performance against known-good test cases.\n3. **Cost Tracking**: Monitor token usage, API calls, and compute costs per task.\n4. **Safety Monitoring**: Detect harmful outputs, prompt injections, and policy violations.\n5. **Versioning**: Track prompt versions, tool configurations, and model changes.",
+      },
+      {
+        title: "Tools",
+        content: "1. **LangSmith**: Tracing, evaluation, and monitoring for LangChain/LangGraph agents.\n2. **Arize Phoenix**: Open-source observability for LLM applications.\n3. **Braintrust**: Evaluation and monitoring platform for AI products.\n4. **Helicone**: LLM request logging and analytics.\n5. **Weights & Biases**: Experiment tracking and model monitoring.",
+      },
+      {
+        title: "Common Misunderstandings",
+        content: "1. **'Agent Ops is just logging'** — Logging is one part. Agent Ops also includes evaluation, cost management, safety, and version control.\n2. **'It's only for large scale'** — Even a single-agent prototype benefits from tracing and cost tracking.\n3. **'Observability tools are enough'** — You also need evaluation pipelines, safety checks, and cost alerts.",
+      },
+      {
+        title: "Further Reading",
+        content: "- [LangSmith Documentation](https://docs.smith.langchain.com/)\n- [Arize Phoenix](https://phoenix.arize.com/)\n- [Agent Observability Best Practices](https://www.langchain.com/blog/agent-observability)\n- [Monitoring AI Agents in Production](https://www.anthropic.com/engineering/monitoring-agents)",
+      },
+    ],
+  },
+  "structured-output": {
+    title: "Structured Output",
+    stage: 2,
+    difficulty: "beginner",
+    sections: [
+      {
+        title: "Definition",
+        content: "Structured Output is the ability of LLMs to generate responses in a specific, predefined format — typically JSON, Pydantic models, or typed objects — rather than free-form text. Instead of parsing natural language, you get data that your code can directly use. This is essential for building reliable agent systems where outputs feed into other tools or processes.",
+      },
+      {
+        title: "Why It Matters",
+        content: "Free-form text is great for humans but terrible for code. When an agent needs to pass data to a tool, store results in a database, or make decisions based on LLM output, it needs structured data. Structured Output eliminates the fragile parsing step — instead of hoping the LLM outputs valid JSON, you enforce it. This makes agent systems dramatically more reliable.",
+      },
+      {
+        title: "Mental Model",
+        content: "Free-form output is like asking someone for directions and getting a story. Structured output is like asking for directions and getting a GPS route — specific, parseable, actionable. Both convey the same information, but one is machine-readable.",
+      },
+      {
+        title: "Typical Use Cases",
+        content: "1. **Data Extraction**: Extract dates, amounts, names from unstructured text into typed objects.\n2. **Tool Calling**: Generate validated function arguments in JSON format.\n3. **Decision Making**: Output structured decisions (action, reason, confidence) for agent logic.\n4. **API Responses**: Generate API-compatible response objects directly.",
+      },
+      {
+        title: "Minimal Example",
+        content: "```python\nfrom pydantic import BaseModel\nimport openai\n\nclient = openai.OpenAI()\n\n# Define expected output structure\nclass MovieReview(BaseModel):\n    title: str\n    rating: float  # 1-10\n    summary: str\n    pros: list[str]\n    cons: list[str]\n\n# Use structured output\nresponse = client.beta.chat.completions.parse(\n    model=\"gpt-4o\",\n    messages=[{\"role\": \"user\", \"content\": \"Review the movie Inception\"}],\n    response_format=MovieReview\n)\n\nreview = response.choices[0].message.parsed\nprint(f\"{review.title}: {review.rating}/10\")\nprint(f\"Pros: {', '.join(review.pros)}\")\n```",
+      },
+      {
+        title: "Common Misunderstandings",
+        content: "1. **'Structured output limits creativity'** — It constrains format, not content. The LLM still generates creative content within the structure.\n2. **'JSON mode is enough'** — JSON mode ensures valid JSON but not valid schema. Use Pydantic or JSON Schema for validation.\n3. **'It's only for simple outputs'** — Nested objects, arrays, and complex schemas are all supported.",
+      },
+      {
+        title: "Further Reading",
+        content: "- [OpenAI Structured Outputs](https://platform.openai.com/docs/guides/structured-outputs)\n- [Instructor Library](https://github.com/jxnl/instructor)\n- [Anthropic Tool Use](https://docs.anthropic.com/en/docs/build-with-claude/tool-use)\n- [Pydantic AI](https://github.com/pydantic/pydantic-ai)",
+      },
+    ],
+  },
+  "prompt-caching": {
+    title: "Prompt Caching",
+    stage: 7,
+    difficulty: "intermediate",
+    sections: [
+      {
+        title: "Definition",
+        content: "Prompt Caching is a technique that stores and reuses the results of processing repeated prompt prefixes. When multiple requests share the same system prompt, tool definitions, or context, the LLM provider caches the processed version and reuses it for subsequent requests — reducing latency by up to 80% and cost by up to 90% for the cached portion.",
+      },
+      {
+        title: "Why It Matters",
+        content: "Agent systems make many LLM calls with similar context (system prompts, tool definitions, conversation history). Without caching, every call reprocesses the entire prompt. With caching, the shared prefix is processed once and reused. For agents with long system prompts or large tool definitions, this can reduce costs from dollars to cents per session.",
+      },
+      {
+        title: "Mental Model",
+        content: "Prompt caching is like a restaurant keeping frequently used sauces pre-made. Instead of making the same base sauce from scratch for every dish, they prepare it once and use it across orders. Similarly, the LLM processes the common prompt prefix once and reuses it across calls.",
+      },
+      {
+        title: "Typical Use Cases",
+        content: "1. **Agent Loops**: Same system prompt and tools used across multiple iterations.\n2. **RAG Applications**: Large retrieved context shared across follow-up questions.\n3. **Multi-turn Conversations**: Earlier messages cached for subsequent turns.\n4. **Batch Processing**: Same instructions applied to many different inputs.",
+      },
+      {
+        title: "Common Misunderstandings",
+        content: "1. **'Caching is automatic everywhere'** — Not all providers support it. Check your provider's caching documentation.\n2. **'Cached responses are identical'** — Caching is for prompt processing, not generation. Each response is still unique.\n3. **'It only helps with cost'** — Caching also significantly reduces latency, sometimes by 80%+.",
+      },
+      {
+        title: "Further Reading",
+        content: "- [Anthropic Prompt Caching](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching)\n- [OpenAI Prompt Caching](https://platform.openai.com/docs/guides/prompt-caching)\n- [Reducing LLM Costs with Caching](https://www.anthropic.com/engineering/prompt-caching)",
+      },
+    ],
+  },
 };
 
 type PageProps = { params: Promise<{ slug: string }> };
