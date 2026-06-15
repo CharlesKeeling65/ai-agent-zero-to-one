@@ -73,6 +73,12 @@ export default function RootLayout({
                   Playground
                 </a>
                 <a
+                  href="/timeline"
+                  className="text-sm text-gray-600 hover:text-primary-600 transition-colors"
+                >
+                  Timeline
+                </a>
+                <a
                   href="/search"
                   className="text-sm text-gray-400 hover:text-gray-600 transition-colors"
                 >
